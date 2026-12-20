@@ -1,0 +1,75 @@
+{
+  "id": "elsevier_elsarticle",
+  "publisher": "Elsevier",
+  "publisher_en": "Elsevier",
+  "title": "Elsevier 期刊论文（elsarticle）",
+  "title_en": "Elsevier Journal Article (elsarticle)",
+  "desc": "elsarticle 完整包：cls 与全部 .bst 样式、官方模板、ORCID 支持与可编译起点",
+  "desc_en": "Full elsarticle package with class, all BST styles, official samples, ORCID support and starter",
+  "badge": "ELSEVIER",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "CTAN elsarticle v3.5 (2026-01-09) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "README",
+    "changelog.txt",
+    "doc/elsdoc.pdf",
+    "doc/elsdoc.tex",
+    "doc/makefile",
+    "doc/pdfwidgets.sty",
+    "doc/rvdtx.sty",
+    "elsarticle-harv.bst",
+    "elsarticle-num-names.bst",
+    "elsarticle-num.bst",
+    "elsarticle-template-harv.tex",
+    "elsarticle-template-num-names.tex",
+    "elsarticle-template-num.tex",
+    "elsarticle.cls",
+    "elsarticle.dtx",
+    "elsarticle.ins",
+    "main.tex",
+    "manifest.txt",
+    "orcidlink.sty",
+    "orcidlink/README.md",
+    "orcidlink/orcidlink.dtx",
+    "orcidlink/orcidlink.ins",
+    "orcidlink/orcidlink.pdf",
+    "orcidlink/orcidlink.sty",
+    "references.bib"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/elsarticle.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/elsarticle.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/elsarticle.zip"
+      ],
+      "flatten_from": "elsarticle/",
+      "flatten_dirs": [
+        "elsarticle"
+      ],
+      "generate_from": "elsarticle.ins"
+    },
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/orcidlink.zip"
+      ],
+      "flatten_from": "orcidlink/",
+      "flatten_dirs": [
+        "orcidlink"
+      ],
+      "generate_from": "orcidlink.ins"
+    }
+  ],
+  "license": "elsarticle / CAS (LPPL)",
+  "verified_at": "2026-12-20"
+}

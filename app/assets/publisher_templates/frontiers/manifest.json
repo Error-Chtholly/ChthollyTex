@@ -1,0 +1,55 @@
+{
+  "id": "frontiers",
+  "publisher": "Frontiers",
+  "publisher_en": "Frontiers",
+  "title": "Frontiers 期刊论文",
+  "title_en": "Frontiers Journal Article",
+  "desc": "Frontiers 官方完整模板：全部 .cls、.bst、示例图（EPS/PDF）与可编译起点",
+  "desc_en": "Official complete Frontiers bundle: all CLS/BST files, sample EPS/PDF logos and starter",
+  "badge": "FRONTIERS",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "Frontiers LaTeX Templates v3.4 (2025-07-03) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "Frontiers-Harvard.bst",
+    "Frontiers-Vancouver.bst",
+    "FrontiersinHarvard.cls",
+    "FrontiersinVancouver.cls",
+    "PDF examples/Frontiers.pdf",
+    "PDF examples/Frontiers_SupplementaryMaterial.pdf",
+    "YM-logo.eps",
+    "YM-logo.pdf",
+    "frontiers.tex",
+    "frontiers_SupplementaryMaterial.tex",
+    "frontiers_suppmat.cls",
+    "frontiersinFPHY_FAMS.cls",
+    "logo1.eps",
+    "logo1.pdf",
+    "logo2.eps",
+    "logo2.pdf",
+    "logos.eps",
+    "logos.pdf",
+    "main.tex",
+    "orcidlink.sty",
+    "references.bib",
+    "test.bib"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://www.frontiersin.org/design/zip/Frontiers_LaTeX_Templates.zip",
+        "https://static2.frontierspartnerships.org/journalimages/ARC%20LaTeX_Templates.zip"
+      ],
+      "flatten_from": "",
+      "flatten_dirs": []
+    }
+  ],
+  "license": "Frontiers templates (LPPL)",
+  "verified_at": "2026-12-20"
+}

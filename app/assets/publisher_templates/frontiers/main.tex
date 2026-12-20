@@ -1,0 +1,77 @@
+% Frontiers manuscript starter (official Frontiers LaTeX Templates v3.4)
+\documentclass[utf8]{FrontiersinHarvard}
+\usepackage{url,hyperref,lineno,microtype,subcaption}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\linenumbers
+\def\keyFont{\fontsize{8}{11}\helveticabold}
+\def\firstAuthorLast{Author {et~al.}}
+\def\Authors{First Author\,$^{1,*}$, Second Author\,$^{2}$ and Third Author\,$^{1,2}$}
+\def\Address{$^{1}$Department of Example Science, Example University, City, Country \\
+$^{2}$Institute of Example Research, City, Country}
+\def\corrAuthor{First Author}
+\def\corrEmail{author@example.edu}
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+\title[Short Running Title]{A Reproducible Frontiers Manuscript Prepared with \LaTeX}
+\author[\firstAuthorLast]{\Authors}
+\address{}
+\correspondance{}
+\extraAuth{}
+\maketitle
+
+\begin{abstract}
+This starter uses the official Frontiers LaTeX class with structured author metadata, numbered lines for review, equations, tables, and bibliography support.
+\end{abstract}
+
+\section*{Introduction}
+Introduce the research question and cite relevant work \cite{knuth1984tex, smith2024template}.
+
+\section*{Materials and Methods}
+Describe the data and methods. A representative objective is
+\begin{equation}
+  \mathcal{L}(\theta)=\frac{1}{n}\sum_{i=1}^{n}\left(y_i-f_\theta(x_i)\right)^2+\lambda\|\theta\|_2^2.
+\end{equation}
+
+\section*{Results}
+Table~\ref{tab:results} summarises representative outcomes.
+\begin{table}[htbp]
+  \centering
+  \caption{Representative results.}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Score & Time (s) \\
+    \midrule
+    Baseline & 0.812 & 12.4 \\
+    Proposed & \textbf{0.893} & 13.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Discussion}
+Interpret the results, compare with prior work, and state limitations.
+
+\section*{Conclusion}
+Summarise the contribution and outline future work.
+
+\section*{Data Availability Statement}
+Data sharing is not applicable to this template article.
+
+\section*{Author Contributions}
+F.A. and S.A. designed the study and wrote the manuscript; T.A. revised the manuscript. All authors approved the final version.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Conflict of Interest}
+The authors declare no competing interests.
+
+\bibliographystyle{Frontiers-Harvard}
+\bibliography{references}
+\end{document}
