@@ -1,0 +1,86 @@
+{
+  "id": "ieee_conference",
+  "publisher": "IEEE",
+  "publisher_en": "IEEE",
+  "title": "IEEE 会议论文（IEEEtran）",
+  "title_en": "IEEE Conference Paper (IEEEtran)",
+  "desc": "IEEEtran 会议双栏模板，完整宏包与 ORCID 支持，含可编译起点",
+  "desc_en": "Complete IEEEtran conference package with two-column starter and ORCID support",
+  "badge": "IEEE",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "CTAN IEEEtran v1.8b (2015-08-26) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "IEEEabrv.bib",
+    "IEEEexample.bib",
+    "IEEEfull.bib",
+    "IEEEtran.bst",
+    "IEEEtran.cls",
+    "IEEEtranN.bst",
+    "IEEEtranS.bst",
+    "IEEEtranSA.bst",
+    "IEEEtranSN.bst",
+    "IEEEtran_HOWTO.pdf",
+    "IEEEtran_bst_HOWTO.pdf",
+    "IEEEtrantools.sty",
+    "IEEEtrantools_doc.txt",
+    "README",
+    "bare_adv.tex",
+    "bare_conf.tex",
+    "bare_conf_compsoc.tex",
+    "bare_jrnl.tex",
+    "bare_jrnl_compsoc.tex",
+    "bare_jrnl_comsoc.tex",
+    "bare_jrnl_transmag.tex",
+    "changelog.txt",
+    "main.tex",
+    "orcidlink.dtx",
+    "orcidlink.ins",
+    "orcidlink.sty",
+    "orcidlink/README.md",
+    "orcidlink/orcidlink.dtx",
+    "orcidlink/orcidlink.ins",
+    "orcidlink/orcidlink.pdf",
+    "orcidlink/orcidlink.sty",
+    "references.bib",
+    "tux.eps",
+    "tux.pdf"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/IEEEtran.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/IEEEtran.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/IEEEtran.zip"
+      ],
+      "flatten_from": "IEEEtran/",
+      "flatten_dirs": [
+        "IEEEtran",
+        "IEEEtran/bibtex",
+        "IEEEtran/tools",
+        "IEEEtran/extras"
+      ]
+    },
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/orcidlink.zip"
+      ],
+      "flatten_from": "orcidlink/",
+      "flatten_dirs": [
+        "orcidlink"
+      ],
+      "generate_from": "orcidlink.ins"
+    }
+  ],
+  "license": "IEEEtran (LaTeX Project Public License)",
+  "verified_at": "2026-12-20"
+}

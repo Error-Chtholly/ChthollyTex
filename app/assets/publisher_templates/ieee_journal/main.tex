@@ -1,0 +1,70 @@
+% IEEEtran journal manuscript starter (complete offline template)
+% Class and bibliography style: IEEEtran.cls / IEEEtran.bst (shipped in this project)
+% ORCID support: orcidlink.sty (also shipped in this project)
+\documentclass[journal]{IEEEtran}
+
+\IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{}
+\providecommand{\orcidlink}[1]{}
+\newcommand{\showorcid}[1]{\,\orcidlink{#1}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+\title{A Reproducible IEEE Journal Manuscript Prepared with \LaTeX}
+
+\author{First Author\,\showorcid{0000-0002-1825-0097}%
+  \thanks{Manuscript prepared with the ChthollyTeX IEEE journal template.}%
+  \and
+  Second Author\,\showorcid{0000-0001-5109-3700}%
+  \thanks{Both authors are with the Department of Example Science, Example University, City, Country (e-mail: author@example.edu).}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This starter manuscript demonstrates the complete IEEE journal structure: title and author block with ORCID, abstract, index terms, numbered sections, equations, tables, figures, and IEEEtran BibTeX references. Replace the sample text with your own contribution and compile with pdfLaTeX.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Academic publishing, \LaTeX, reproducibility, template
+\end{IEEEkeywords}
+
+\section{Introduction}
+A strong introduction states the problem, positions it within prior work \cite{knuth1984tex, lamport1994latex}, and summarises the contribution. Citations use IEEE numeric style and are resolved through \texttt{IEEEtran.bst}.
+
+\section{Method}
+Let $x_i$ denote observation $i$ and $f_\theta$ a parameterised model. A regularised objective is
+\begin{equation}
+  \mathcal{L}(\theta) = \frac{1}{n}\sum_{i=1}^{n}\left\|f_\theta(x_i)-y_i\right\|_2^2 + \lambda\|\theta\|_2^2,
+  \label{eq:objective}
+\end{equation}
+where $\lambda \ge 0$ controls regularisation strength.
+
+\section{Results}
+Table~\ref{tab:comparison} summarises representative results. Replace these numbers with your measured values.
+\begin{table}[t]
+  \centering
+  \caption{Comparison of representative methods.}
+  \label{tab:comparison}
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Accuracy (\%) & Time (s) & Memory (MB) \\
+    \midrule
+    Baseline & 81.2 & 12.4 & 420 \\
+    Refined  & 86.7 & 14.1 & 455 \\
+    Proposed & \textbf{89.3} & 13.8 & 438 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}
+Summarise the evidence in one concise paragraph and state the main limitation and future direction.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
