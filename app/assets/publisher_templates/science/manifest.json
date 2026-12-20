@@ -1,0 +1,50 @@
+{
+  "id": "science",
+  "publisher": "AAAS / Science",
+  "publisher_en": "AAAS / Science",
+  "title": "Science 投稿论文",
+  "title_en": "Science Submission Manuscript",
+  "desc": "Science 投稿完整模板：scifile.tex、scicite.sty、Science.bst、scibib.bib、写作指南与可编译起点",
+  "desc_en": "Complete Science submission bundle: scifile, scicite.sty, Science.bst, bib database, guide and starter",
+  "badge": "SCIENCE",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "Science LaTeX template v1.1 (Science.bst + scicite) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "Science.bst",
+    "TeXguide.pdf",
+    "main.tex",
+    "orcidlink.sty",
+    "references.bib",
+    "scibib.bib",
+    "scicite.sty",
+    "scifile.pdf",
+    "scifile.tex"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "files",
+      "urls": [],
+      "mirror_base": [
+        "http://li.mit.edu/Archive/Activities/PubFormat/Science/LaTeX/"
+      ],
+      "mirror_files": [
+        "Science.bst",
+        "scicite.sty",
+        "scifile.tex",
+        "scibib.bib",
+        "TeXguide.pdf",
+        "scifile.pdf"
+      ],
+      "official_asset_url": "https://www.science.org/cms/asset/b7828fbf-d59a-4277-b199-753782283f9e/science_template_v1.1.zip",
+      "note": "science.org returns HTTP 403 to automated clients; MIT maintains the identical official v1.1 files; ORCID and starter files are completed from the bundled package."
+    }
+  ],
+  "license": "Science template (author guidance)",
+  "verified_at": "2026-12-20"
+}

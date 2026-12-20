@@ -1,0 +1,82 @@
+% Science manuscript starter (official Science template, scicite + Science.bst)
+\documentclass[12pt]{article}
+\usepackage{scicite}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\IfFileExists{orcidlink.sty}{\usepackage{orcidlink}}{}
+\providecommand{\orcidlink}[1]{}
+\newcommand{\showorcid}[1]{\,\orcidlink{#1}}
+
+\topmargin 0.0cm
+\oddsidemargin 0.2cm
+\textwidth 16cm
+\textheight 21cm
+\footskip 1.0cm
+
+\newenvironment{sciabstract}{%
+\begin{quote}\bf}{\end{quote}}
+\renewcommand\refname{References and Notes}
+\newcounter{lastnote}
+\newenvironment{scilastnote}{%
+\setcounter{lastnote}{\value{enumiv}}%
+\addtocounter{lastnote}{+1}%
+\begin{list}%
+{\arabic{lastnote}.}%
+{\setlength{\leftmargin}{.22in}}%
+{\setlength{\labelsep}{.5em}}}%
+{\end{list}}
+
+\title{A Reproducible {\it Science\/} Manuscript Prepared with \LaTeX}
+\author
+{First Author,$^{1\ast}$ Second Author,$^{1}$ Third Author$^{2}$\\
+\normalsize{$^{1}$Department of Example Science, Example University, City, Country}\\
+\normalsize{$^{2}$Institute of Example Research, City, Country}\\
+\normalsize{$^\ast$To whom correspondence should be addressed. E-mail: author@example.edu}
+}
+\date{}
+
+\begin{document}
+\baselineskip24pt
+\maketitle
+
+\begin{sciabstract}
+This starter manuscript follows the Science journal template and uses \texttt{scicite.sty} together with \texttt{Science.bst} for numbered citations. Replace the sample text with your research and check the current Science author instructions before submission.
+\end{sciabstract}
+
+\section*{Introduction}
+Introduce the problem and cite foundational references \cite{knuth1984tex, smith2024template}.
+
+\section*{Approach}
+Formulate a representative objective:
+\begin{equation}
+  \mathcal{L}(\theta)=\sum_{i=1}^{n}\ell\left(f_\theta(x_i),y_i\right)+\lambda\|\theta\|_2^2.
+\end{equation}
+
+\section*{Results}
+Table~\ref{tab:results} reports representative values.
+\begin{table}[htbp]
+  \centering
+  \caption{Representative results.}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Score & Time (s) \\
+    \midrule
+    Baseline & 0.812 & 12.4 \\
+    Proposed & \textbf{0.893} & 13.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Conclusion}
+Summarise the main finding and its implications.
+
+\bibliography{references}
+\bibliographystyle{Science}
+
+\begin{scilastnote}
+\item We thank colleagues for thoughtful comments. This work received no external funding.
+\end{scilastnote}
+\end{document}

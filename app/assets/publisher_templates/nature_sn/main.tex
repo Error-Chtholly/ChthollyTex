@@ -1,0 +1,56 @@
+% Springer Nature sn-jnl starter (sn-article-template, version 3.1)
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\begin{document}
+\title[Short Running Title]{A Reproducible Springer Nature Manuscript Prepared with \LaTeX}
+
+\author*[1]{\fnm{First} \sur{Author}}\email{author@example.edu}
+\author[2]{\fnm{Second} \sur{Author}}\email{coauthor@example.edu}
+
+\affil*[1]{\orgdiv{Department of Example Science}, \orgname{Example University}, \orgaddress{\city{Example City}, \country{Example Country}}}
+\affil[2]{\orgdiv{Institute of Example Research}, \orgname{Example Organisation}, \orgaddress{\city{Example City}, \country{Example Country}}}
+
+\abstract{This starter manuscript uses the official Springer Nature \texttt{sn-jnl} class with author metadata, structured front matter, equations, tables, and BibTeX references. Replace the sample content with your manuscript.}
+
+\keywords{Springer Nature, LaTeX, template, reproducibility}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+Introduce the research context and cite relevant literature \cite{knuth1984tex, smith2024template}.
+
+\section{Method}\label{sec2}
+A compact objective is
+\begin{equation}
+  \mathcal{L}(\theta)=\frac{1}{n}\sum_{i=1}^{n}\left(y_i-f_\theta(x_i)\right)^2+\lambda\|\theta\|_2^2.
+  \label{eq:objective}
+\end{equation}
+
+\section{Results}\label{sec3}
+Table~\ref{tab:results} reports representative values.
+\begin{table}[htbp]
+  \centering
+  \caption{Representative results.}
+  \label{tab:results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Score & Time (s) \\
+    \midrule
+    Baseline & 0.812 & 12.4 \\
+    Proposed & \textbf{0.893} & 13.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}\label{sec4}
+Summarise the contribution and state the main limitation.
+
+\bibliography{references}
+
+\end{document}

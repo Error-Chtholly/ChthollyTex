@@ -1,0 +1,48 @@
+{
+  "id": "mdpi",
+  "publisher": "MDPI",
+  "publisher_en": "MDPI",
+  "title": "MDPI 期刊论文（MDPI 模板）",
+  "title_en": "MDPI Journal Article (MDPI template)",
+  "desc": "MDPI 官方完整模板：Definitions/mdpi.cls、全部 bst/sty、期刊名表、ORCID 标志与可编译起点",
+  "desc_en": "Official complete MDPI bundle: mdpi.cls, all BST/STY files, journal list, ORCID logo and starter",
+  "badge": "MDPI",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "MDPI ACS template 2027 (2026-12-15) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "Definitions/journalnames.tex",
+    "Definitions/logo-mdpi.eps",
+    "Definitions/logo-orcid.pdf",
+    "Definitions/logo-updates.eps",
+    "Definitions/mdpi.bst",
+    "Definitions/mdpi.cls",
+    "Definitions/mdpi_apacite.bst",
+    "Definitions/mdpi_apacite.sty",
+    "Definitions/mdpi_chicago.bst",
+    "Definitions/unicode.tex",
+    "main.tex",
+    "orcidlink.sty",
+    "references.bib",
+    "template_ACS_2027.pdf",
+    "template_ACS_2027.tex"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://res.mdpi.com/data/MDPI_template_ACS.zip?v=20261215",
+        "https://res.mdpi.com/data/MDPI_template_ACS.zip"
+      ],
+      "flatten_from": "",
+      "flatten_dirs": []
+    }
+  ],
+  "license": "MDPI template (LPPL)",
+  "verified_at": "2026-12-20"
+}

@@ -1,0 +1,77 @@
+% MDPI journal template starter (ACS reference style, official 2027 template)
+\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{}
+\dateaccepted{}
+\datepublished{}
+
+\Title{A Reproducible MDPI Manuscript Prepared with \LaTeX}
+
+\newcommand{\orcidauthorA}{0000-0002-1825-0097}
+\Author{First Author \authormark{1}\orcidA{}, Second Author \authormark{2} and Third Author \authormark{2,*}}
+\AuthorNames{First Author, Second Author and Third Author}
+\address{%
+$^{1}$ \quad Department of Example Science, Example University, City 000000, Country; author@example.edu\\
+$^{2}$ \quad Institute of Example Research, City 000000, Country; coauthor@example.edu}
+\corres{Correspondence: author@example.edu}
+
+\abstract{This starter manuscript uses the official MDPI journal class with author ORCID metadata, structured sections, equations, tables, and ACS-style citations. Replace the sample content with your manuscript and select the appropriate journal option for submission.}
+
+\keyword{LaTeX; MDPI; template; reproducibility}
+
+\begin{document}
+
+\section{Introduction}
+Introduce the research problem in a broad context and cite relevant literature \citep{knuth1984tex, smith2024template}.
+
+\section{Materials and Methods}
+Describe data, methods, and reproducibility details. A representative objective is
+\begin{equation}
+  \mathcal{L}(\theta)=\frac{1}{n}\sum_{i=1}^{n}\left(y_i-f_\theta(x_i)\right)^2+\lambda\|\theta\|_2^2.
+\end{equation}
+
+\section{Results}
+Table~\ref{tab:results} summarises representative results.
+\begin{table}[H]
+\caption{Representative results.\label{tab:results}}
+\begin{tabularx}{\textwidth}{lcc}
+\toprule
+Method & Score & Time (s) \\
+\midrule
+Baseline & 0.812 & 12.4 \\
+Proposed & \textbf{0.893} & 13.8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusions}
+Summarise the contribution and state limitations and future work.
+
+\authorcontributions{Conceptualization, F.A.; methodology, F.A. and S.A.; writing---original draft preparation, F.A.; writing---review and editing, S.A. and T.A. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\dataavailability{Data sharing is not applicable to this template article.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{The following abbreviations are used in this manuscript: \LaTeX{} \quad Document Preparation System; MDPI \quad Multidisciplinary Digital Publishing Institute.}
+
+\reftitle{References}
+
+\begin{thebibliography}{999}
+\bibitem{knuth1984tex}
+Knuth, D.E. \emph{The {\TeX}book}; Addison-Wesley: Reading, MA, USA, 1984.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,68 @@
+{
+  "id": "nature_sn",
+  "publisher": "Springer Nature",
+  "publisher_en": "Springer Nature",
+  "title": "Nature / Springer（sn-jnl 系列）",
+  "title_en": "Nature / Springer (sn-jnl series)",
+  "desc": "sn-jnl 完整模板包：全部 sn-*.bst、示例、手册与可编译起点，兼容 Nature Portfolio 期刊",
+  "desc_en": "Complete sn-jnl bundle with all sn-*.bst styles, official samples, manual and starter",
+  "badge": "NATURE · SN",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "Springer Nature sn-jnl v3.1 (Dec 2024) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "bst/sn-apacite.bst",
+    "bst/sn-aps.bst",
+    "bst/sn-basic.bst",
+    "bst/sn-chicago.bst",
+    "bst/sn-mathphys-ay.bst",
+    "bst/sn-mathphys-num.bst",
+    "bst/sn-nature.bst",
+    "bst/sn-vancouver-ay.bst",
+    "bst/sn-vancouver-num.bst",
+    "empty.eps",
+    "fig.eps",
+    "main.tex",
+    "orcidlink.sty",
+    "orcidlink/README.md",
+    "orcidlink/orcidlink.dtx",
+    "orcidlink/orcidlink.ins",
+    "orcidlink/orcidlink.pdf",
+    "orcidlink/orcidlink.sty",
+    "references.bib",
+    "sn-apacite.bst",
+    "sn-aps.bst",
+    "sn-article.pdf",
+    "sn-article.tex",
+    "sn-basic.bst",
+    "sn-bibliography.bib",
+    "sn-chicago.bst",
+    "sn-jnl.cls",
+    "sn-mathphys-ay.bst",
+    "sn-mathphys-num.bst",
+    "sn-nature.bst",
+    "sn-vancouver-ay.bst",
+    "sn-vancouver-num.bst",
+    "user-manual.pdf"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12",
+        "https://resource-cms.springernature.com/springer-cms/rest/v1/content/18782940/data/v12"
+      ],
+      "flatten_from": "sn-article-template/",
+      "flatten_dirs": [
+        "sn-article-template"
+      ]
+    }
+  ],
+  "license": "sn-jnl (LPPL)",
+  "verified_at": "2026-12-20"
+}
