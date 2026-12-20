@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="28" x2="464" y2="484" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#172449"/>
+      <stop offset="0.48" stop-color="#0D1530"/>
+      <stop offset="1" stop-color="#080D1E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(142 96) rotate(44) scale(312 286)">
+      <stop offset="0" stop-color="#6E82FF" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#6B5BD6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0B1125" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(386 136) rotate(138) scale(190 176)">
+      <stop offset="0" stop-color="#E8C27B" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E8C27B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageL" x1="110" y1="208" x2="254" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE3F7"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="402" y1="208" x2="260" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B8C5FF"/>
+      <stop offset="0.55" stop-color="#9EAEFF"/>
+      <stop offset="1" stop-color="#D6C7FF"/>
+    </linearGradient>
+    <linearGradient id="star" x1="232" y1="68" x2="284" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE9B8"/>
+      <stop offset="0.52" stop-color="#E9C47E"/>
+      <stop offset="1" stop-color="#C99A56"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020510" flood-opacity="0.55"/>
+    </filter>
+    <filter id="starGlow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#warm)"/>
+
+  <!-- subtle orbital arcs -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M50 304 C 84 418 212 482 340 456" stroke="#92A4FF" stroke-opacity="0.18" stroke-width="3"/>
+    <path d="M84 160 C 115 90 190 54 268 58" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="3"/>
+  </g>
+
+  <!-- north star -->
+  <g filter="url(#starGlow)">
+    <path d="M256 66 C 260 89 270 99 293 103 C 270 107 260 117 256 140 C 252 117 242 107 219 103 C 242 99 252 89 256 66 Z" fill="url(#star)"/>
+    <circle cx="304" cy="78" r="5" fill="#F6D99A"/>
+    <circle cx="205" cy="86" r="3.2" fill="#E9C47E" fill-opacity="0.85"/>
+  </g>
+
+  <!-- open folio -->
+  <g filter="url(#shadow)">
+    <path d="M256 232 C 221 201 164 188 108 206 L 108 338 C 164 321 221 334 256 370 Z" fill="url(#pageL)"/>
+    <path d="M256 232 C 291 201 348 188 404 206 L 404 338 C 348 321 291 334 256 370 Z" fill="url(#pageR)"/>
+  </g>
+  <!-- page shading near the spine -->
+  <path d="M256 232 C 238 215 216 202 190 198 L 190 352 C 216 343 238 352 256 370 Z" fill="#6577C9" fill-opacity="0.10"/>
+  <path d="M256 232 C 274 215 296 202 322 198 L 322 352 C 296 343 274 352 256 370 Z" fill="#3C4A9A" fill-opacity="0.13"/>
+  <!-- spine -->
+  <path d="M256 232 L 256 370" stroke="#DDBB7C" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M256 232 C 221 201 164 188 108 206" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M256 232 C 291 201 348 188 404 206" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- typeset lines on the left page -->
+  <g stroke="#26345F" stroke-linecap="round" fill="none">
+    <path d="M142 241 C 166 238 194 243 219 252" stroke-width="7" stroke-opacity="0.82"/>
+    <path d="M135 267 C 165 264 194 269 222 278" stroke-width="5.5" stroke-opacity="0.39"/>
+    <path d="M136 287 C 161 285 184 288 205 294" stroke-width="5.5" stroke-opacity="0.39"/>
+    <path d="M144 307 C 166 306 189 310 214 318" stroke-width="5.5" stroke-opacity="0.39"/>
+  </g>
+  <!-- typeset lines on the right page -->
+  <g stroke="#243063" stroke-linecap="round" fill="none">
+    <path d="M292 252 C 318 242 348 238 372 241" stroke-width="7" stroke-opacity="0.78"/>
+    <path d="M290 278 C 318 269 348 265 378 268" stroke-width="5.5" stroke-opacity="0.34"/>
+    <path d="M294 298 C 320 290 348 286 372 288" stroke-width="5.5" stroke-opacity="0.34"/>
+    <path d="M302 319 C 322 313 342 310 358 311" stroke-width="5.5" stroke-opacity="0.34"/>
+  </g>
+
+  <!-- ribbon bookmark -->
+  <path d="M364 333 L 364 394 L 378 380 L 392 394 L 392 326 Z" fill="#E5BF79"/>
+
+  <rect x="18" y="18" width="476" height="476" rx="110" fill="none" stroke="url(#rim)" stroke-width="3"/>
+</svg>
