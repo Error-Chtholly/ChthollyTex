@@ -1,0 +1,48 @@
+ChthollyTeX — Third-Party Notices
+Copyright © 2026 Error Chtholly. All rights reserved.
+
+ChthollyTeX itself (its original source code, user interface, templates and logo artwork)
+is Copyright © 2026 Error Chtholly. All rights reserved.
+
+This portable package bundles or links against the following third-party components.
+They are distributed under their respective licenses; nothing in this notice limits
+the rights granted by those licenses.
+
+1. TinyTeX / TeX Live 2026
+   - Website: https://tug.org/texlive/  and  https://yihui.org/tinytex/
+   - Contents: TeX engines (pdfTeX, XeTeX, LuaTeX), latexmk, BibTeX, Biber, Perl runtime,
+     macro packages and fonts including ctex, xeCJK, Fandol, Zhnumber, and their dependencies.
+   - License: TeX Live is a compilation of free software distributed under a variety of
+     licenses, primarily the LaTeX Project Public License (LPPL), GNU General Public
+     License (GPL), and permissive BSD/MIT-style licenses. Individual package licenses
+     are documented in the corresponding files inside the TinyTeX directory.
+
+2. Qt 6 / PySide6
+   - Website: https://www.qt.io/  and  https://doc.qt.io/qtforpython-6/
+   - License: Qt is available under the GNU Lesser General Public License (LGPL) v3.
+     PySide6 is distributed under the LGPL v3 / GPL v3. The Qt shared libraries bundled in
+     the _internal directory remain dynamically linked and may be replaced according to
+     the terms of the LGPL v3.
+
+3. PyMuPDF (MuPDF)
+   - Website: https://pymupdf.readthedocs.io/
+   - License: GNU Affero General Public License (AGPL) v3. PyMuPDF is used for rendering
+     PDF pages in the preview and for optional image/font optimisation during quality
+     export. See https://www.gnu.org/licenses/agpl-3.0.html for the full license text.
+
+4. Python Runtime
+   - Website: https://www.python.org/
+   - License: Python Software Foundation License Version 2.
+
+5. Perl runtime (bundled inside TinyTeX)
+   - Website: https://www.perl.org/
+   - License: Artistic License / GNU General Public License.
+
+6. Other components
+   - The Qt 6 application links dynamically to system Windows DLLs and the Microsoft
+     Visual C++ runtime as required by the operating system. No Microsoft fonts are
+     redistributed in this package; the interface uses fonts installed with Windows
+     (Microsoft YaHei UI, Bahnschrift, Consolas) and falls back gracefully when absent.
+
+No warranty is provided for third-party components. For complete license texts and
+source availability, refer to the official websites listed above.
