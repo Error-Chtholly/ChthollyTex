@@ -1,0 +1,87 @@
+{
+  "id": "elsevier_cas_sc",
+  "publisher": "Elsevier",
+  "publisher_en": "Elsevier",
+  "title": "Elsevier CAS 单栏（cas-sc）",
+  "title_en": "Elsevier CAS Single Column (cas-sc)",
+  "desc": "Elsevier CAS 单栏完整包：cas-sc.cls、cas-common.sty、bst、示例图与 ORCID 元数据",
+  "desc_en": "Complete Elsevier CAS single-column bundle with cas-sc.cls, cas-common.sty, BST, figures and ORCID",
+  "badge": "ELSEVIER CAS",
+  "engine": "pdflatex",
+  "main": "main.tex",
+  "version": "CTAN els-cas-templates v2.4 (2024-05-06) + orcidlink latest",
+  "orcid": true,
+  "required_files": [
+    "README",
+    "cas-common.sty",
+    "cas-dc-sample.pdf",
+    "cas-dc-sample.tex",
+    "cas-dc-template.tex",
+    "cas-dc.cls",
+    "cas-model2-names.bst",
+    "cas-refs.bib",
+    "cas-sc-sample.pdf",
+    "cas-sc-sample.tex",
+    "cas-sc-template.tex",
+    "cas-sc.cls",
+    "doc/dc-sample.pdf",
+    "doc/elsdoc-cas.pdf",
+    "doc/elsdoc-cas.tex",
+    "doc/glyphtounicode.tex",
+    "doc/makefile",
+    "doc/pdfwidgets.sty",
+    "doc/rvdtx.sty",
+    "doc/sc-sample.pdf",
+    "figs/cas-grabs.pdf",
+    "figs/cas-munnar-2024.jpg",
+    "figs/cas-pic1.pdf",
+    "main.tex",
+    "manifest.txt",
+    "orcidlink.sty",
+    "orcidlink/README.md",
+    "orcidlink/orcidlink.dtx",
+    "orcidlink/orcidlink.ins",
+    "orcidlink/orcidlink.pdf",
+    "orcidlink/orcidlink.sty",
+    "references.bib",
+    "thumbnails/cas-email.jpeg",
+    "thumbnails/cas-facebook.jpeg",
+    "thumbnails/cas-gplus.jpeg",
+    "thumbnails/cas-linkedin.jpeg",
+    "thumbnails/cas-twitter.jpeg",
+    "thumbnails/cas-url.jpeg"
+  ],
+  "starter_files": [
+    "main.tex",
+    "references.bib"
+  ],
+  "online": [
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/els-cas-templates.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/els-cas-templates.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/els-cas-templates.zip"
+      ],
+      "flatten_from": "els-cas-templates/",
+      "flatten_dirs": [
+        "els-cas-templates"
+      ]
+    },
+    {
+      "type": "zip",
+      "urls": [
+        "https://mirrors.aliyun.com/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirrors.ustc.edu.cn/CTAN/macros/latex/contrib/orcidlink.zip",
+        "https://mirror.ctan.org/macros/latex/contrib/orcidlink.zip"
+      ],
+      "flatten_from": "orcidlink/",
+      "flatten_dirs": [
+        "orcidlink"
+      ],
+      "generate_from": "orcidlink.ins"
+    }
+  ],
+  "license": "elsarticle / CAS (LPPL)",
+  "verified_at": "2026-12-20"
+}
