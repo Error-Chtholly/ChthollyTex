@@ -1,0 +1,46 @@
+ChthollyTeX 最终用户许可与声明
+ChthollyTeX End-User License and Notices
+
+Copyright © 2026 Error Chtholly. All rights reserved.
+版权所有 © 2026 Error Chtholly，保留一切权利。
+
+1. 许可范围
+   在遵守本声明的前提下，您可以将 ChthollyTeX 安装并用于个人、学术、教育或商业文档的编辑与排版；
+   可以原样复制并分发完整的绿色便携包（须保留本文件、README.md、THIRD_PARTY_NOTICES.txt 及全部版权声明）。
+   未经版权人书面许可，不得移除或篡改版权标识、版本信息与许可声明，不得将本软件或其衍生作品作为自有产品出售或冒充原创。
+
+2. 第三方组件
+   本软件集成的 TinyTeX / TeX Live、Qt 6 / PySide6、PyMuPDF、Python 及 Perl 等组件分别遵循其各自的开源许可
+   （LPPL、GPL、LGPL v3、AGPL v3、PSF 等）。相关权利归各自权利人所有，详见 THIRD_PARTY_NOTICES.txt 与各组件官方文档。
+   本许可不限制您依据相应开源许可所享有的权利。
+
+3. 免责声明
+   本软件按“现状”提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性与不侵权担保。
+   对于因使用或无法使用本软件而产生的任何直接或间接损失（包括但不限于文档数据丢失、编译中断或投稿延误），
+   版权人概不承担责任。请始终妥善保存您的源文件与编译成品。
+
+4. 使用建议
+   本软件为纯离线绿色软件，偏好设置与日志保存在程序目录下的 userdata 文件夹（不可写时回退至 %LOCALAPPDATA%\ChthollyTeX）。
+   卸载或迁移前，请自行备份您的工程文件与 userdata 中的个人偏好。
+
+1. License Scope
+   Subject to this notice, you may install and use ChthollyTeX for personal, academic, educational or commercial
+   document editing and typesetting, and redistribute the unmodified portable package provided that this file,
+   README.md, THIRD_PARTY_NOTICES.txt and all copyright notices are retained. You may not remove or alter the
+   copyright, version or license notices, or sell or misrepresent the software or derivative works as your own
+   without written permission from the copyright holder.
+
+2. Third-Party Components
+   Bundled components such as TinyTeX / TeX Live, Qt 6 / PySide6, PyMuPDF, Python and Perl remain under their
+   respective open-source licenses (LPPL, GPL, LGPL v3, AGPL v3, PSF, etc.). See THIRD_PARTY_NOTICES.txt.
+   Nothing in this notice limits the rights granted by those licenses.
+
+3. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+   TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+4. Notes
+   ChthollyTeX runs fully offline. Preferences and logs are stored in the "userdata" folder beside the executable
+   (or %LOCALAPPDATA%\ChthollyTeX when that folder is read-only). Back up your projects and preferences before
+   uninstalling or moving the program.

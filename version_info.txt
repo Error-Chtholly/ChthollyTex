@@ -1,0 +1,32 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 4, 3, 0),
+    prodvers=(1, 4, 3, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404b0',
+          [
+            StringStruct('CompanyName', 'Error Chtholly'),
+            StringStruct('FileDescription', 'ChthollyTeX 1.4.3 Volta (Stable) — Scholarly typesetting studio'),
+            StringStruct('FileVersion', '1.4.3.0'),
+            StringStruct('InternalName', 'ChthollyTeX'),
+            StringStruct('LegalCopyright', 'Copyright © 2026 Error Chtholly. All rights reserved.'),
+            StringStruct('OriginalFilename', 'ChthollyTeX.exe'),
+            StringStruct('ProductName', 'ChthollyTeX'),
+            StringStruct('ProductVersion', '1.4.3')
+          ]
+        )
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

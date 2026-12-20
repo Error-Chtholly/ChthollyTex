@@ -1,0 +1,7 @@
+# ChthollyTeX v1.4.3 · Volta · Stable
+# Runtime
+PySide6==6.10.2
+PyMuPDF==2.2
+
+# Build & packaging (Windows x64)
+PyInstaller==6.16.0
