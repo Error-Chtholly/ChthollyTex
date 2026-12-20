@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ChthollyTeX · v1.4.3 Volta · 轻量化 LaTeX 排版工作台</title>
+  <meta name="description" content="ChthollyTeX 是面向 Windows 的离线 LaTeX 排版工作台：约 1 GB 集成精简 TinyTeX 编译引擎、40 套模板、可标注 PDF 编辑器与轻量 IDE，开箱即用，不依赖环境变量。">
+  <meta name="keywords" content="ChthollyTeX, LaTeX, LaTeX 编辑器, TinyTeX, 学术排版, PDF 标注, 论文模板, Windows, 离线编译, 轻量化">
+  <meta name="author" content="Error Chtholly">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChthollyTeX · v1.4.3 Volta · 轻量化 LaTeX 排版工作台">
+  <meta property="og:description" content="约 1 GB 的离线 LaTeX 工作台：编辑器、精简 TinyTeX 编译、可标注 PDF 与 40 套模板，一个窗口完成从起稿到成稿。">
+  <meta property="og:image" content="assets/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ico-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.14-1.26-5.14-5.59 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.56.23 2.71.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.12c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></symbol>
+  <symbol id="ico-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.2 8.5 5.7 8.5-5.7"/></symbol>
+  <symbol id="ico-book-open" viewBox="0 0 24 24"><path d="M12 6.6C10.5 5.2 8.3 4.5 4 4.7V19c4.3-.2 6.5.5 8 1.9 1.5-1.4 3.7-2.1 8-1.9V4.7c-4.3-.2-6.5.5-8 1.9Z"/><path d="M12 6.6V21"/></symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="ico-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="ico-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ico-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="ico-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+  <symbol id="ico-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="ico-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></symbol>
+  <symbol id="ico-layers" viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+  <symbol id="ico-file-pen" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v5"/><path d="m18.5 13-5 5-1 3.5 3.5-1 5-5a1.8 1.8 0 0 0-2.5-2.5Z"/></symbol>
+  <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/><path d="m13.5 4-3 16"/></symbol>
+  <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="ico-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4"/><path d="M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 4"/><path d="M20 19v-4h-4"/></symbol>
+  <symbol id="ico-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+  <symbol id="ico-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+  <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="ico-file-tex" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m10 12-1.8 2 1.8 2"/><path d="m14 12 1.8 2-1.8 2"/></symbol>
+  <symbol id="ico-file-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16h4.5"/></symbol>
+  <symbol id="ico-book" viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22z"/><path d="M9 7h6M9 11h5"/></symbol>
+  <symbol id="ico-shield-check" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="ico-highlight" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
+  <symbol id="ico-underline" viewBox="0 0 24 24"><path d="M8 4v6a4 4 0 0 0 8 0V4"/><path d="M7 18h10"/></symbol>
+  <symbol id="ico-circle" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></symbol>
+  <symbol id="ico-note" viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/></symbol>
+  <symbol id="ico-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="ico-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="ico-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10.5 6.5h.01"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="ico-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9v5M12 17.3v.1"/></symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ico-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1.2a2.2 2.2 0 0 0 1.8-3.5 2.2 2.2 0 0 1 1.8-3.5H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8Z"/><circle cx="7.7" cy="11.5" r=".8" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.2" cy="8.2" r=".8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ico-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L7 22H2v-5z"/><path d="m12 7 5 5"/><path d="M6 3v3M4.5 4.5h3M19 16v3M17.5 17.5h3"/></symbol>
+  <symbol id="ico-braces" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/><path d="M15 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="ico-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v5h8V3"/><path d="M7 21v-7h10v7"/></symbol>
+  <symbol id="ico-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v6"/></symbol>
+  <symbol id="ico-journal" viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M4 18a2 2 0 0 0 2 2"/><path d="M8.5 8h6M8.5 12h6M8.5 16h4"/></symbol>
+  <symbol id="ico-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.2 14h9.6"/></symbol>
+  <symbol id="ico-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a5.6 5.6 0 0 0-7.9 0L4 12.1V20h7.9l8.3-8.3a5.6 5.6 0 0 0 0-7.9Z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></symbol>
+  </svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="page-progress" aria-hidden="true"><span id="progressBar"></span></div>
+<noscript><div class="noscript-banner">启用 JavaScript 后可体验界面演示、模板筛选与最新 Release 动态检查；静态内容与 GitHub 链接始终可用。</div></noscript>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="ChthollyTeX 首页">
+      <img src="assets/logo.png" alt="" width="36" height="36">
+      <span class="brand-copy">
+        <span class="brand-name">ChthollyTeX</span>
+        <span class="brand-sub"><i>Volta</i><b>Stable</b></span>
+      </span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#highlights">1.4.3 新特性</a>
+      <a href="#features">功能特性</a>
+      <a href="#templates">模板库</a>
+      <a href="#workspace">界面演示</a>
+      <a href="#architecture">软件与框架</a>
+      <a href="#releases">下载</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系开发者</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="界面语言">
+        <button class="lang-btn active" type="button" data-lang="zh" aria-pressed="true" title="简体中文">中</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <a class="nav-github" href="https://github.com/Error-Chtholly/ChthollyTex" target="_blank" rel="noopener noreferrer" aria-label="访问 GitHub 开源项目">
+        <svg class="ico ico-fill" aria-hidden="true"><use href="#ico-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+<main id="main">
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="eyebrow-ver">ChthollyTeX v1.4.3</span>
+          <em>Volta</em>
+          <span class="badge-stable">Stable</span>
+        </div>
+        <h1>把论文的最后一公里，<br><span class="gold-text">留在本地完成。</span></h1>
+        <p class="hero-lead"><span class="serif">下笔有据，成稿有度。</span> ChthollyTeX 把 LaTeX 编辑器、精简 TinyTeX 编译引擎、可标注 PDF 与工程管理装进一个离线工作台——<strong>约 1 GB，解压即用</strong>，不必再部署数 GB 的完整 TeX Live。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#releases">
+            <svg class="ico" aria-hidden="true"><use href="#ico-download"/></svg>
+            下载 v1.4.3
+          </a>
+          <a class="btn btn-ghost" href="#workspace">
+            <svg class="ico" aria-hidden="true"><use href="#ico-monitor"/></svg>
+            体验界面演示
+          </a>
+          <a class="hero-link-gh" href="https://github.com/Error-Chtholly/ChthollyTex" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-fill" aria-hidden="true"><use href="#ico-github"/></svg>
+            访问 GitHub 开源项目
+          </a>
+        </div>
+        <div class="hero-metrics" aria-label="核心数据">
+          <div class="metric"><strong>~1<small>GB</small></strong><span>集成精简 TeX Live 2026<br>离线编译引擎</span></div>
+          <div class="metric"><strong>40<small>套</small></strong><span>含 9 套期刊模板<br>全部离线内置</span></div>
+          <div class="metric"><strong>6<small>套</small></strong><span>深浅主题<br>完整中英双语</span></div>
+          <div class="metric"><strong>0<small>配置</small></strong><span>不装环境变量<br>不依赖云端</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-window" id="heroWindow" role="img" aria-label="ChthollyTeX 桌面界面预览：左侧工程文件树、中间 LaTeX 编辑器与右侧 PDF 预览">
+          <div class="hw-titlebar">
+            <div class="hw-title-left">
+              <img class="hw-logo" src="assets/logo.png" alt="" width="20" height="20">
+              <span class="hw-title">surface_energy — ChthollyTeX</span>
+              <span class="hw-ver">Volta</span>
+              <span class="hw-status-pill">编译成功 0.8s</span>
+            </div>
+            <div class="hw-win" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="hw-body">
+            <aside class="hw-side" aria-hidden="true">
+              <div class="hw-side-head">工程</div>
+              <div class="hw-file active">
+                <svg class="ico" aria-hidden="true"><use href="#ico-file-tex"/></svg>
+                main.tex
+              </div>
+              <div class="hw-folder">
+                <svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>
+                sections
+              </div>
+              <div class="hw-file" style="padding-left:24px">
+                <svg class="ico" aria-hidden="true"><use href="#ico-file-tex"/></svg>
+                intro.tex
+              </div>
+              <div class="hw-file" style="padding-left:24px">
+                <svg class="ico" aria-hidden="true"><use href="#ico-file-tex"/></svg>
+                method.tex
+              </div>
+              <div class="hw-file">
+                <svg class="ico" aria-hidden="true"><use href="#ico-book"/></svg>
+                refs.bib
+              </div>
+              <div class="hw-folder">
+                <svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>
+                figures
+              </div>
+              <div class="hw-file" style="padding-left:24px">
+                <svg class="ico" aria-hidden="true"><use href="#ico-file-pdf"/></svg>
+                profile.pdf
+              </div>
+              <div class="hw-side-head" style="margin-top:14px">大纲</div>
+              <div class="hw-file" style="padding-left:14px;opacity:.75">1　引言</div>
+              <div class="hw-file" style="padding-left:14px;opacity:.75">2　数据与方法</div>
+              <div class="hw-file" style="padding-left:14px;opacity:.75">3　结果与讨论</div>
+            </aside>
+            <div class="hw-editor" aria-hidden="true">
+              <div class="hw-tabbar"><span class="hw-tab-active">main.tex</span><span>XeLaTeX</span></div>
+              <div class="hw-code">
+                <div class="cl"><span class="tk-cmd">\documentclass</span><span class="tk-brace">[11pt]</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>ctex,amsmath<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-cmd">\title</span><span class="tk-brace">{</span>地表能量平衡分析<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-cmd">\author</span><span class="tk-brace">{</span>组会报告 · 2026<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-key">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-key">\maketitle</span></div>
+                <div class="cl"><span class="tk-key">\begin</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-arg">本文利用多层湍流观测，</span></div>
+                <div class="cl"><span class="tk-arg">分析通量随高度的变化。</span></div>
+                <div class="cl"><span class="tk-key">\end</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-key">\section</span><span class="tk-brace">{</span>引言<span class="tk-brace">}</span></div>
+                <div class="cl">交换系数 <span class="tk-math">$K_h(z)$</span> 决定通量廓线。</div>
+                <div class="cl"><span class="tk-key">\begin</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span></div>
+                <div class="cl hot">  H = <span class="tk-math">-K_h \frac{dT}{dz}</span></div>
+                <div class="cl"><span class="tk-key">\end</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span></div>
+                <div class="cl"><span class="tk-comm">% 全文一键规则化</span></div>
+              </div>
+            </div>
+            <div class="hw-preview" aria-hidden="true">
+              <div class="hw-paper">
+                <div class="paper-kicker">地理信息科学 · 组会报告</div>
+                <h4>地表能量平衡的垂直廓线分析</h4>
+                <p class="paper-author">ChthollyTeX 示例文档 · 2026 年冬</p>
+                <div class="paper-abs"><b>摘要</b>本文利用多层湍流通量观测，分析感热与潜热通量随高度的变化，并讨论能量闭合度的垂直差异。</div>
+                <p>湍流交换系数 <i>K<sub>h</sub>(z)</i> 的垂直结构直接决定动量与热量在冠层—大气之间的再分配过程。</p>
+                <div class="paper-eq">H = −ρc<sub>p</sub>K<sub>h</sub> ∂T̄/∂z <span>(1)</span></div>
+                <div class="paper-highlight">K<sub>h</sub>(z) 随高度呈幂律衰减，与多层观测得到的通量廓线保持一致。</div>
+                <div class="paper-fig">
+                  <div class="bars"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:74%"></i><i style="--h:88%"></i><i style="--h:64%"></i><i style="--h:50%"></i><i style="--h:36%"></i></div>
+                  <span>图 1　交换系数垂直廓线（示意）</span>
+                </div>
+                <div class="paper-foot"><span>1</span><em>ChthollyTeX · 本地编译</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip chip-1">
+          <svg class="ico" aria-hidden="true"><use href="#ico-shield-check"/></svg>
+          <div><b>离线编译</b><span>TinyTeX 内置，不联网可用</span></div>
+        </div>
+        <div class="float-chip chip-2">
+          <svg class="ico" aria-hidden="true"><use href="#ico-grid"/></svg>
+          <div><b>40 套模板</b><span>论文 · 期刊 · 实验 · 专业文书</span></div>
+        </div>
+        <div class="float-chip chip-3">
+          <svg class="ico" aria-hidden="true"><use href="#ico-file-pen"/></svg>
+          <div><b>PDF 可标注</b><span>高亮 · 圈画 · 便签 · 扁平化</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <a href="#features" aria-label="向下浏览功能特性">
+        向下浏览
+        <svg class="ico" aria-hidden="true"><use href="#ico-chevron-down"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+
+  <!-- ===== v1.4.3 Release Highlights ===== -->
+  <section class="section highlights" id="highlights">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker"><span class="i18n-zh">00 — v1.4.3 旗舰更新</span><span class="i18n-en">00 — v1.4.3 Release Highlights</span></p>
+          <h2><span class="i18n-zh">把“能不能投”与“好不好用”，<span class="gold-text">一起补齐。</span></span><span class="i18n-en">Submission-ready and a joy to use — <span class="gold-text">both, finally.</span></span></h2>
+        </div>
+        <p class="section-lead"><span class="i18n-zh">所有反馈已逐项落地并完成全量回归：9 套完整期刊模板、根因诊断、底部状态栏进度条、一键直发反馈、留白充足的 4 列单页首页、PDF 标注覆盖保护、可上下拖动的 OUTLINE 与准确的中英文切换。这一版的关键词是完整、透明、稳定。</span><span class="i18n-en">Every reported issue is fixed and regression-tested: nine complete journal suites, root-cause diagnostics, a bottom-status-bar progress bar, one-click direct feedback, a spacious 4-column scroll-free home, saved-annotation overwrite protection, a vertically resizable outline, and accurate bilingual UI. Complete, transparent, stable.</span></p>
+      </div>
+
+      <div class="hl-grid">
+        <article class="hl-card hl-journals reveal" style="--delay:.02s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">期刊投稿链条</span><span class="i18n-en">Journal workflow</span></span>
+            <span class="hl-pill">9 suites</span>
+          </div>
+          <h3><span class="i18n-zh">9 套完整期刊 / 出版社模板，联网取最新、离线有兜底</span><span class="i18n-en">Nine complete journal / publisher suites — latest online, bundled fallback offline</span></h3>
+          <p><span class="i18n-zh">每套均包含官方完整必要文件（.cls / .bst / .sty / .bib 与 orcidlink 等），并已核对至最新官方版本；新建工程可直接起稿，联网时优先下载最新官方模板，离线自动回退本地完整包。已有工程可定义所属期刊并自动检查补全，未定义时编译识别缺失文件后先征求确认；主文档与 references.bib 永不被覆盖。</span><span class="i18n-en">Every suite ships every required official file (.cls / .bst / .sty / .bib, orcidlink and more), verified against the latest official releases. Start new projects directly with online-first refresh and complete offline fallback. Existing projects can declare a journal for checking and completion; undeclared journals trigger a confirmation flow after compile. Your main.tex and references.bib are never overwritten.</span></p>
+          <div class="pub-orbit" aria-label="Supported publishers">
+            <span class="pub-chip"><b>IEEE</b><i>tran · conf</i></span>
+            <span class="pub-chip"><b>Elsevier</b><i>elsarticle · cas-dc · cas-sc</i></span>
+            <span class="pub-chip"><b>Nature</b><i>sn-jnl</i></span>
+            <span class="pub-chip"><b>MDPI</b><i>mdpi</i></span>
+            <span class="pub-chip"><b>Frontiers</b><i>LaTeX kit</i></span>
+            <span class="pub-chip"><b>Science</b><i>submission</i></span>
+          </div>
+          <div class="hl-flow" aria-hidden="true">
+            <span><span class="i18n-zh">定义期刊</span><span class="i18n-en">Assign journal</span></span>
+            <em>→</em>
+            <span><span class="i18n-zh">检查必需文件</span><span class="i18n-en">Check required files</span></span>
+            <em>→</em>
+            <span class="hl-flow-accent"><span class="i18n-zh">在线最新 / 本地完整</span><span class="i18n-en">Online latest / local complete</span></span>
+            <em>→</em>
+            <span><span class="i18n-zh">写入同步记录</span><span class="i18n-en">Record sync state</span></span>
+          </div>
+        </article>
+
+        <article class="hl-card hl-progress reveal" style="--delay:.06s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">编译体验</span><span class="i18n-en">Build experience</span></span>
+            <span class="hl-pill hl-pill-mint">Status Bar</span>
+          </div>
+          <h3><span class="i18n-zh">进度条住在底部状态栏，绝不撑开或抖动布局</span><span class="i18n-en">Progress lives in the bottom status bar — zero layout shift</span></h3>
+          <p><span class="i18n-zh">编译时在底部状态栏固定区域实时显示进度条、百分比、已耗时与“停止编译”，当前阶段同步显示在左侧状态文本；界面保持响应，可随时取消，上方编辑区与 PDF 预览纹丝不动。</span><span class="i18n-en">A fixed slot in the bottom status bar shows live percentage, elapsed time and a Stop button while the stage appears in the status text. The editor and PDF preview above never move or jump, and builds can be cancelled any time.</span></p>
+          <div class="hl-buildmock" aria-hidden="true">
+            <div class="hl-buildmock-head"><span class="dot"></span><span>main.tex · XeLaTeX</span><b>68%</b></div>
+            <div class="hl-buildbar"><i></i></div>
+            <div class="hl-buildmock-foot"><span><span class="i18n-zh">状态栏 · BibTeX 文献处理 · 3/5</span><span class="i18n-en">Status bar · BibTeX bibliography · 3/5</span></span><span>00:02.4</span><span class="hl-stop"><span class="i18n-zh">停止</span><span class="i18n-en">Stop</span></span></div>
+          </div>
+        </article>
+
+        <article class="hl-card hl-diag reveal" style="--delay:.04s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">编译诊断</span><span class="i18n-en">Build diagnosis</span></span>
+            <span class="hl-pill hl-pill-amber">Warning</span>
+          </div>
+          <h3><span class="i18n-zh">直指根因：少了 IEEEtran.bst，而不是一屏红色噪声</span><span class="i18n-en">Root cause first: missing IEEEtran.bst, not a wall of red noise</span></h3>
+          <p><span class="i18n-zh">解析 .blg 与 latexmk 输出，不再把 perl.exe 启动命令当作错误；正文 PDF 已生成但参考文献失败时显示为警告并保留 PDF。</span><span class="i18n-en">Parses .blg and latexmk output instead of blaming the perl.exe launch command. When the body PDF exists but bibliography fails, it is reported as a warning and kept.</span></p>
+          <div class="hl-diagmock" aria-hidden="true">
+            <div class="hl-diagrow"><span class="hl-diagbadge">!</span><div><b><span class="i18n-zh">缺少模板文件：IEEEtran.bst</span><span class="i18n-en">Missing template file: IEEEtran.bst</span></b><small><span class="i18n-zh">正文 PDF 已生成 · 参考文献未完成</span><span class="i18n-en">Body PDF generated · bibliography incomplete</span></small></div></div>
+            <code><span class="i18n-zh">建议：补全期刊模板，或临时改用 \bibliographystyle{ieeetr}</span><span class="i18n-en">Tip: complete the journal suite, or temporarily use \bibliographystyle{ieeetr}</span></code>
+          </div>
+        </article>
+
+        <article class="hl-card hl-editor reveal" style="--delay:.08s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">编辑与工程</span><span class="i18n-en">Editing & project</span></span>
+          </div>
+          <h3><span class="i18n-zh">Ctrl+单击跨文件跳转，工程树折叠终于顺手</span><span class="i18n-en">Ctrl+Click cross-file jump, and a project tree that folds properly</span></h3>
+          <div class="hl-keyrows" aria-hidden="true">
+            <div><kbd>Ctrl</kbd><span>+</span><kbd>Click</kbd><code>\cite{knuth84}</code><i>→ references.bib</i></div>
+            <div><kbd>Ctrl</kbd><span>+</span><kbd>Click</kbd><code>\ref{sec:intro}</code><i>→ intro.tex</i></div>
+            <div><kbd>Ctrl</kbd><span>+</span><kbd>Click</kbd><code>\input{chapters/method}</code><i>→ method.tex</i></div>
+          </div>
+          <p><span class="i18n-zh">左侧 PROJECT 文件树箭头可正常折叠 / 展开，OUTLINE 大纲框可上下拖动调整高度并记住尺寸；引用、标签、输入文件与文献路径都能一键定位。</span><span class="i18n-en">Arrows in the PROJECT tree fold and expand reliably, and the OUTLINE pane resizes vertically with remembered height; citations, labels, inputs, and bibliography paths jump straight to their target.</span></p>
+        </article>
+
+        <article class="hl-card hl-ux reveal" style="--delay:.1s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">界面体验</span><span class="i18n-en">Interface polish</span></span>
+            <span class="hl-pill hl-pill-mint">0 CJK leaks</span>
+          </div>
+          <h3><span class="i18n-zh">英文界面不再漏中文，按钮与卡片不再被截断</span><span class="i18n-en">English UI without Chinese leftovers or clipped controls</span></h3>
+          <ul class="hl-checks">
+            <li><span class="i18n-zh">全量动态英文扫描：警示状态、诊断建议、菜单与更新错误 0 残留</span><span class="i18n-en">Dynamic English scan: status, tips, menus and updater errors leak zero Chinese</span></li>
+            <li><span class="i18n-zh">偏好设置、关于、新建工程网格、期刊模板窗口自适应不裁切</span><span class="i18n-en">Settings, About, New Project grid and Journal dialog adapt without clipping</span></li>
+            <li><span class="i18n-zh">PROJECT 与 OUTLINE 上下独立拖动缩放并记忆；侧栏与底部日志面板可拖拽；最近工程可拖动排序、列表 / 框格切换、移除</span><span class="i18n-en">PROJECT and OUTLINE resize vertically with memory; sidebar and log panel drag-resize; recents drag-sort, list/grid toggle, remove</span></li>
+            <li><span class="i18n-zh">欢迎页留白重排为 4 列 10 行，34px 按钮、宽间距，全部 40 套模板单页完整展示无滚动条；分类计数准确（期刊 9 / 中文 16 / 英文 12 / 演示 2 / 其他 1）</span><span class="i18n-en">A spacious 4×10 home shows all 40 templates on one page with 34px buttons, wide gaps and no scrollbars; accurate category counts (9 journal / 16 Chinese / 12 English / 2 slides / 1 blank)</span></li>
+            <li><span class="i18n-zh">41 首莎士比亚十四行诗中英名句每次启动随机一首；重新编译前同时保护未保存与已保存的 PDF 标注</span><span class="i18n-en">41 Shakespeare sonnets in EN/ZH rotate on launch; rebuilds protect both unsaved and already-saved PDF annotations</span></li>
+          </ul>
+        </article>
+
+        <article class="hl-card hl-release reveal" style="--delay:.12s">
+          <div class="hl-top">
+            <span class="hl-tag"><span class="i18n-zh">更新与反馈</span><span class="i18n-en">Updates & feedback</span></span>
+          </div>
+          <h3><span class="i18n-zh">重启后弹出 Release 更新说明，<br>反馈一键直发、不启动邮箱客户端</span><span class="i18n-en">Release notes after restart, one-click direct feedback without a mail app</span></h3>
+          <div class="hl-notemock" aria-hidden="true">
+            <div class="hl-notehead"><span>v1.4.3 · Volta · Stable</span><b>Release Notes</b></div>
+            <ul>
+              <li><span class="i18n-zh">新增 9 套期刊 / 出版社完整模板</span><span class="i18n-en">Nine complete journal / publisher suites</span></li>
+              <li><span class="i18n-zh">修复编译诊断、界面裁切与英文残留</span><span class="i18n-en">Fixed diagnosis root causes, clipping, and English leftovers</span></li>
+              <li><span class="i18n-zh">新增底部状态栏进度条、跨文件跳转、直发反馈与更新说明</span><span class="i18n-en">Added bottom-bar progress, cross-file jump, direct feedback and release notes</span></li>
+              <li><span class="i18n-zh">4 列留白首页、OUTLINE 上下拖动、标注覆盖保护与 41 首十四行诗</span><span class="i18n-en">4-column home, resizable outline, annotation overwrite guard, 41 sonnets</span></li>
+            </ul>
+          </div>
+          <p><span class="i18n-zh">在反馈对话框点击「直接发送」，内容即经加密 HTTPS 中继投递至官方邮箱，无需启动本机邮件程序（首次需在官方邮箱点击一次 FormSubmit 激活链接，未激活会自动提示并保留本机邮箱、复制与保存兜底）。只有崩溃、内部错误、UI 缺陷等软件自身 bug 才进入反馈队列；文档错误、缺宏包 / 模板样式、普通 LaTeX 错误等只在本地提示，绝不自动外发邮件。</span><span class="i18n-en">Click "Send Directly" in the feedback dialog and the report is delivered to the official inbox over an encrypted HTTPS relay — no local mail app is launched (one-time FormSubmit activation is required on first use; otherwise the app explains this and keeps mail-app, copy and save fallbacks). Only crashes, internal errors and UI defects are queued; document errors, missing packages/styles or normal LaTeX mistakes are handled locally and never emailed automatically.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">01 — 核心功能</p>
+          <h2>轻量，但不做减法。</h2>
+        </div>
+        <p class="section-lead">从第一行 <span class="serif" style="color:var(--gold-soft)">\documentclass</span> 到带批注的成稿 PDF，常用能力都在同一个窗口里完成。</p>
+      </div>
+
+      <div class="bento">
+        <article class="feature-card span-7 reveal" style="--delay:.02s">
+          <span class="card-tag">轻量一体</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-layers"/></svg>
+          </div>
+          <h3>约 1 GB，把整个排版车间装进绿色目录</h3>
+          <p>内置精简 TinyTeX（基于 TeX Live 2026），带 XeLaTeX、pdfLaTeX、BibTeX / Biber、Fandol 中文字体与常用宏包。没有完整 TeX Live 数 GB 的负担，也不需要配置 PATH 或另装编辑器。</p>
+          <div class="card-visual">
+            <div class="weight-compare" aria-label="相对体积示意：ChthollyTeX 约 1 GB，完整 TeX Live 数 GB">
+              <div class="weight-row">
+                <div class="weight-label"><span>ChthollyTeX</span><b>约 1 GB</b></div>
+                <div class="weight-track"><span class="weight-fill cht" style="--w:24%"></span></div>
+              </div>
+              <div class="weight-row tex">
+                <div class="weight-label"><span>完整 TeX Live</span><b>数 GB</b></div>
+                <div class="weight-track"><span class="weight-fill tex" style="--w:88%"></span></div>
+              </div>
+              <div class="weight-note"><span>安装后程序目录体积</span><em>相对体积示意</em></div>
+            </div>
+            <ul class="mini-points">
+              <li>解压即用</li><li>离线编译</li><li>中文开箱可用</li><li>不写系统环境变量</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature-card span-5 reveal" style="--delay:.08s">
+          <span class="card-tag">PDF 阅读 + 标注</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-file-pen"/></svg>
+          </div>
+          <h3>PDF 不只是预览，也是可落笔的稿面</h3>
+          <p>编译结果直接进入同步预览；拖选文字、复制、<span class="serif">Ctrl+F</span> 搜索，高亮、下划线、删除线、波浪线、矩形、椭圆、直线、自由圈画、文本框与便签都随手可用。</p>
+          <div class="card-visual">
+            <div class="pdf-visual">
+              <div class="pdf-mini" aria-hidden="true">
+                <b>地表能量平衡的垂直廓线分析</b>
+                <p>湍流交换系数 <span class="circ">K<sub>h</sub>(z)</span> 的垂直结构直接决定动量与热量在冠层—大气之间的再分配。</p>
+                <p><span class="hilite">K<sub>h</sub>(z) 随高度呈幂律衰减</span>，与多层观测得到的 <span class="uline">通量廓线</span> 保持一致。</p>
+                <p>分层参数化能够改善近地层通量估计，并为后续敏感性分析提供稳定基线。</p>
+                <span class="pdf-mini-note">注</span>
+              </div>
+              <div class="pdf-tools-demo" aria-hidden="true">
+                <div class="pdf-tool-row"><i><svg class="ico" aria-hidden="true"><use href="#ico-highlight"/></svg></i>高亮 / 下划线 / 波浪线</div>
+                <div class="pdf-tool-row"><i><svg class="ico" aria-hidden="true"><use href="#ico-circle"/></svg></i>圈画 / 框选 / 文本框</div>
+                <div class="pdf-tool-row"><i><svg class="ico" aria-hidden="true"><use href="#ico-note"/></svg></i>便签 · 7 色 · 4 种粗细</div>
+                <div class="pdf-tool-row"><i><svg class="ico" aria-hidden="true"><use href="#ico-undo"/></svg></i>撤销重做 · 保存扁平化</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card span-5 reveal" style="--delay:.04s">
+          <span class="card-tag">编辑器体验</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-code"/></svg>
+          </div>
+          <h3>写 LaTeX 时，提示说的是中文</h3>
+          <p>语法高亮、缩进参考线、<span class="serif">\begin</span> / <span class="serif">\end</span> 成对高亮、自动换行与 <span class="serif">\</span> 补全一应俱全。补全列表逐条给出中文解释，常用命令会根据本地使用习惯前置并高亮。</p>
+          <div class="card-visual">
+            <div class="editor-visual" aria-hidden="true">
+              <div class="editor-v-top"><span>main.tex</span><span>已保存</span></div>
+              <div class="editor-v-code"><span class="tk-cmd">\section</span><span class="tk-brace">{</span>数据与方法<span class="tk-brace">}</span>
+<span class="tk-cmd">\begin</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span>
+  E = <span class="tk-math">\frac{H + LE}{R_n - G}</span></div>
+              <div class="editor-v-pop"><code>\frac{分子}{分母}</code><em>分式 · 常用命令前置</em></div>
+            </div>
+            <ul class="mini-points">
+              <li>一键规则化全文 / 所选结构</li><li>右键功能集</li><li>全工程搜索</li><li>行操作与自动换行</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature-card span-7 reveal" style="--delay:.1s">
+          <span class="card-tag">40 套内置模板</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-grid"/></svg>
+          </div>
+          <h3>40 套跨学科起点，覆盖不同出版标准</h3>
+          <p>从中文毕业论文、英文期刊、APS / ACS / AMS / MNRAS 官方类，到数学建模、实验记录、工程计算书、医学报告、法学与经管文书，每套模板都经过实际编译验证。</p>
+          <div class="card-visual">
+            <div class="tpl-preview-row" aria-hidden="true">
+              <div class="tpl-thumb"><b>中文学位论文<i>XeLaTeX</i></b><span></span><span></span><span></span></div>
+              <div class="tpl-thumb"><b>双栏会议<i>pdfLaTeX</i></b><span></span><span></span><span></span></div>
+              <div class="tpl-thumb"><b>实验记录<i>XeLaTeX</i></b><span></span><span></span><span></span></div>
+            </div>
+            <div class="tpl-summary">
+              <div class="tpl-big">40<small>套模板 · 全部离线内置</small></div>
+            </div>
+            <div class="tpl-cloud">
+              <span>中文学位论文</span><span>APA 课程论文</span><span>ACS 化学</span><span>APS 物理</span><span>AMS 数学</span><span>MNRAS 天文</span><span>数学建模竞赛</span><span>电气 / 医学 / 化学实验</span><span>法学 / 经济 / 软件设计</span>
+              <a href="#templates">浏览全部模板 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card span-6 reveal" style="--delay:.05s">
+          <span class="card-tag">自适应偏好</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-sliders"/></svg>
+          </div>
+          <h3>越用越顺手的本地偏好学习</h3>
+          <p>常用 LaTeX 标识语、结构片段、右键操作与菜单项会按使用频次加权前置并高亮；一切只记录在本机，默认关闭，随时可以关闭、清空或导出备份。</p>
+          <div class="card-visual">
+            <div class="profile-visual" aria-hidden="true">
+              <div><span class="pf-path">userdata/</span><span class="pf-key">usage_profile.json</span></div>
+              <div><span class="pf-key">"freq"</span> : { <span class="pf-val">"\frac"</span>: 42, <span class="pf-val">"\begin{equation}"</span>: 18 }</div>
+              <div><span class="pf-key">"menus"</span> : [ <span class="pf-green">"规则化所选结构"</span>, <span class="pf-green">"插入三线表"</span> ]</div>
+              <div><span class="pf-key">"enabled"</span> : <span class="pf-green">false</span> <span class="pf-path">// 默认不启用</span></div>
+            </div>
+            <ul class="mini-points">
+              <li>关闭即清除记录</li><li>zip 偏好备份</li><li>重装可保留</li><li>不上传云端</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature-card span-6 reveal" style="--delay:.11s">
+          <span class="card-tag">更新与反馈</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="ico" aria-hidden="true"><use href="#ico-refresh"/></svg>
+          </div>
+          <h3><span class="i18n-zh">更新有三种状态，反馈可一键直发</span><span class="i18n-en">Three update states, one-click direct feedback</span></h3>
+          <p><span class="i18n-zh">检查 GitHub Release 后，标题栏会明确显示「有可用更新」「已是最新」或「GitHub 断连」，绝不静默；只有你确认才会下载替换，重启后弹出本次更新说明，且不删除用户配置。</span><span class="i18n-en">After checking GitHub Releases the title bar shows "Update available", "Up to date" or "GitHub offline" — never silent. A replacement is downloaded only after consent, release notes appear after restart, and your settings are preserved.</span></p>
+          <div class="card-visual">
+            <div class="status-rows" aria-hidden="true">
+              <div class="status-row"><span class="status-badge s-gold"><svg class="ico" aria-hidden="true"><use href="#ico-arrow-up"/></svg></span>发现更高版本<b>有可用更新</b></div>
+              <div class="status-row"><span class="status-badge s-green"><svg class="ico" aria-hidden="true"><use href="#ico-check"/></svg></span>当前已是最新<b>最新版本</b></div>
+              <div class="status-row"><span class="status-badge s-amber"><svg class="ico" aria-hidden="true"><use href="#ico-alert"/></svg></span>无法连接 GitHub<b>断连状态</b></div>
+            </div>
+            <div class="feedback-line">
+              <svg class="ico" aria-hidden="true"><use href="#ico-mail"/></svg>
+              <span><span class="i18n-zh">软件内点击「直接发送」即经 HTTPS 中继直投 <a href="mailto:chthollytex@163.com">chthollytex@163.com</a>，不启动本机邮箱；未激活或断网时保留本机邮箱、复制与保存兜底。</span><span class="i18n-en">"Send Directly" delivers to <a href="mailto:chthollytex@163.com">chthollytex@163.com</a> over an HTTPS relay without opening a mail app; mail-app, copy and save fallbacks remain available.</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Templates ===== -->
+  <section class="section templates" id="templates">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 — 模板库</p>
+          <h2>40 套起点，不止一种写法。</h2>
+        </div>
+        <p class="section-lead">按学科与出版标准整理，全部随软件离线内置。升级至 v1.4.3：新增 9 套 IEEE / Elsevier / Nature / MDPI / Frontiers / Science 完整期刊模板，全部核对至最新官方版本，联网取最新，离线自动兜底；Windows 首页单页完整展示全部 40 套模板。</p>
+      </div>
+      <div class="publisher-showcase reveal">
+        <div class="publisher-showcase-head">
+          <div>
+            <span class="pub-kicker"><span class="i18n-zh">v1.4.3 新增</span><span class="i18n-en">New in v1.4.3</span></span>
+            <h3><span class="i18n-zh">9 套完整期刊 / 出版社模板，点击卡片即可筛选</span><span class="i18n-en">Nine complete journal / publisher suites — click a card to filter</span></h3>
+          </div>
+          <p><span class="i18n-zh">全部含必备文件、manifest 与 ORCID 支持；联网优先下载最新官方模板，离线回退内置完整文件。</span><span class="i18n-en">Every suite includes all required files, manifest and ORCID support; latest fetched online first, complete bundled files as offline fallback.</span></p>
+        </div>
+        <div class="publisher-grid">
+          <button class="publisher-card" type="button" data-search="IEEEtran" data-label-zh="IEEE" data-label-en="IEEE"><span class="pub-mark">IEEE</span><b><span class="i18n-zh">IEEEtran 期刊</span><span class="i18n-en">IEEEtran Journal</span></b><i>journal</i><small>IEEEtran.cls · bst · ORCID</small></button>
+          <button class="publisher-card" type="button" data-search="IEEE 会议" data-label-zh="IEEE 会议" data-label-en="IEEE Conference"><span class="pub-mark">IEEE</span><b><span class="i18n-zh">IEEE 会议</span><span class="i18n-en">IEEE Conference</span></b><i>conference</i><small>IEEEtran · conference</small></button>
+          <button class="publisher-card" type="button" data-search="elsarticle" data-label-zh="Elsevier elsarticle" data-label-en="Elsevier elsarticle"><span class="pub-mark">ELS</span><b>elsarticle</b><i>Elsevier</i><small>elsarticle.cls · bst</small></button>
+          <button class="publisher-card" type="button" data-search="cas-dc" data-label-zh="Elsevier cas-dc" data-label-en="Elsevier cas-dc"><span class="pub-mark">ELS</span><b>cas-dc</b><i>Elsevier · double column</i><small>cas-dc.cls · cas-common</small></button>
+          <button class="publisher-card" type="button" data-search="cas-sc" data-label-zh="Elsevier cas-sc" data-label-en="Elsevier cas-sc"><span class="pub-mark">ELS</span><b>cas-sc</b><i>Elsevier · single column</i><small>cas-sc.cls · cas-common</small></button>
+          <button class="publisher-card" type="button" data-search="Nature" data-label-zh="Nature Portfolio" data-label-en="Nature Portfolio"><span class="pub-mark">NAT</span><b>sn-jnl</b><i>Nature Portfolio</i><small>sn-jnl.cls · sn-*.bst</small></button>
+          <button class="publisher-card" type="button" data-search="MDPI" data-label-zh="MDPI" data-label-en="MDPI"><span class="pub-mark">MDPI</span><b>MDPI</b><i>Journal template</i><small>mdpi.cls · mdpi.bst</small></button>
+          <button class="publisher-card" type="button" data-search="Frontiers" data-label-zh="Frontiers" data-label-en="Frontiers"><span class="pub-mark">FRT</span><b>Frontiers</b><i>Journal template</i><small>Frontiers LaTeX kit</small></button>
+          <button class="publisher-card" type="button" data-search="Science" data-label-zh="Science" data-label-en="Science"><span class="pub-mark">SCI</span><b>Science</b><i>Submission template</i><small>Science.cls · scicite.bst</small></button>
+        </div>
+        <div class="publisher-foot">
+          <span><span class="i18n-zh">在线最新</span><span class="i18n-en">Online latest</span></span>
+          <span><span class="i18n-zh">离线完整兜底</span><span class="i18n-en">Complete offline fallback</span></span>
+          <span><span class="i18n-zh">不覆盖 main.tex / references.bib</span><span class="i18n-en">Never overwrites main.tex / references.bib</span></span>
+          <span><span class="i18n-zh">同步记录 .chtholly/template_sync.json</span><span class="i18n-en">Sync record .chtholly/template_sync.json</span></span>
+        </div>
+      </div>
+      <div class="template-toolbar reveal">
+        <div class="filter-tabs" id="templateFilters" role="group" aria-label="按分类筛选模板">
+          <button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">全部 <span>40</span></button>
+          <button class="filter-tab" type="button" data-filter="paper" aria-pressed="false">论文与学位 <span>8</span></button>
+          <button class="filter-tab" type="button" data-filter="journal" aria-pressed="false">期刊与会议 <span>15</span></button>
+          <button class="filter-tab" type="button" data-filter="stem" aria-pressed="false">理工与实验 <span>10</span></button>
+          <button class="filter-tab" type="button" data-filter="humanities" aria-pressed="false">人文与专业 <span>7</span></button>
+        </div>
+        <label class="template-search" for="templateSearch">
+          <svg class="ico" aria-hidden="true"><use href="#ico-search"/></svg>
+          <input id="templateSearch" type="search" placeholder="搜索模板：论文、实验、APA…" autocomplete="off" aria-label="搜索模板">
+        </label>
+      </div>
+      <div class="template-meta">
+        <span id="templateCount" aria-live="polite">显示 40 / 40 套模板</span>
+        <span>全部模板均随软件离线内置</span>
+      </div>
+      <div class="template-grid" id="templateGrid"></div>
+      <div class="template-empty" id="templateEmpty" hidden>
+        <p>没有找到匹配的模板。换一个关键词，或清除当前筛选。</p>
+        <button class="btn btn-soft btn-sm" id="templateReset" type="button">清除筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Workspace demo ===== -->
+  <section class="section workspace" id="workspace">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">03 — 界面实例</p>
+          <h2>把窗口当成工作台，而不是预览器。</h2>
+        </div>
+        <p class="section-lead">下面是一份可直接操作的网页演示：切换六套主题、模拟编译、打开命令面板，再在 PDF 上落一笔标注。</p>
+      </div>
+      <p class="demo-note reveal">
+        <svg class="ico" aria-hidden="true"><use href="#ico-info"/></svg>
+        <span>以下为网页内的交互演示，并非真实编辑器；完整编辑、编译与文件操作请体验桌面版。</span>
+      </p>
+
+      <div class="demo-shell reveal" id="workspaceDemo" data-demo-theme="crimson">
+        <div class="demo-titlebar">
+          <div class="demo-title-left">
+            <img src="assets/logo.png" alt="" width="20" height="20">
+            <span class="demo-title-name">ChthollyTeX</span>
+            <span class="demo-version">v1.4.3 · Volta</span>
+            <span class="demo-stable">Stable</span>
+          </div>
+          <span class="demo-title-mid">surface_energy / main.tex — 交互演示</span>
+          <div class="demo-win" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="demo-toolbar">
+          <div class="demo-themes" role="group" aria-label="切换演示主题">
+            <span class="demo-themes-label">主题<i> · </i><span id="demoThemeCurrent">绯蓝夜幕</span></span>
+            <button class="theme-swatch active" type="button" data-theme="crimson" aria-pressed="true" title="绯蓝夜幕"><i style="--sw1:#E56B84;--sw2:#8F86FF"></i><em>绯蓝夜幕</em></button>
+            <button class="theme-swatch" type="button" data-theme="midnight" aria-pressed="false" title="午夜墨蓝"><i style="--sw1:#7E8EFF;--sw2:#B195FF"></i><em>午夜墨蓝</em></button>
+            <button class="theme-swatch" type="button" data-theme="jade" aria-pressed="false" title="黛青鎏金"><i style="--sw1:#58C8A5;--sw2:#E6C180"></i><em>黛青鎏金</em></button>
+            <button class="theme-swatch" type="button" data-theme="plum" aria-pressed="false" title="绛紫星河"><i style="--sw1:#9C8CFF;--sw2:#D79BFF"></i><em>绛紫星河</em></button>
+            <button class="theme-swatch" type="button" data-theme="porcelain" aria-pressed="false" title="霁雪绯蓝"><i style="--sw1:#B84A67;--sw2:#5D62C8"></i><em>霁雪绯蓝</em></button>
+            <button class="theme-swatch" type="button" data-theme="celadon" aria-pressed="false" title="青瓷素笺"><i style="--sw1:#2E6F63;--sw2:#8C6A2A"></i><em>青瓷素笺</em></button>
+          </div>
+          <div class="demo-actions">
+            <button class="demo-btn primary" id="compileBtn" type="button">
+              <svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg>
+              <span id="compileBtnText">编译 PDF</span>
+              <span class="demo-progress" id="compileProgress" aria-hidden="true"><i id="compileProgressBar"></i></span>
+            </button>
+            <button class="demo-btn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="demoPalette">
+              <svg class="ico" aria-hidden="true"><use href="#ico-command"/></svg>
+              命令面板
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <aside class="demo-sidebar" aria-label="工程文件">
+            <div class="demo-side-head"><span>工程</span><span aria-hidden="true">+</span></div>
+            <div class="demo-proj">
+              <svg class="ico" aria-hidden="true"><use href="#ico-folder"/></svg>
+              surface_energy
+            </div>
+            <ul class="demo-files">
+              <li><button class="demo-file-btn active" type="button" data-file="main" aria-pressed="true"><span class="ftype">T</span>main.tex</button></li>
+              <li><button class="demo-file-btn" type="button" data-file="method" aria-pressed="false"><span class="ftype">T</span>method.tex</button></li>
+              <li><button class="demo-file-btn" type="button" data-file="refs" aria-pressed="false"><span class="ftype bib">B</span>refs.bib</button></li>
+            </ul>
+            <div class="demo-outline" aria-hidden="true">
+              <b>大纲</b>
+              <span>引言</span>
+              <span>数据与方法</span>
+              <span>观测站点与质量控制</span>
+              <span>结果与讨论</span>
+            </div>
+          </aside>
+
+          <section class="demo-editor-pane" aria-label="编辑器演示">
+            <div class="demo-tabbar">
+              <span class="demo-tab"><span class="demo-tab-badge">T</span><span id="demoTabName">main.tex</span></span>
+              <div class="demo-tab-tools">
+                <span class="demo-saved" id="demoSaved">已保存</span>
+                <button class="demo-mini-btn" id="completionBtn" type="button" aria-expanded="true" aria-controls="completionPopup">\ 补全</button>
+              </div>
+            </div>
+            <div class="demo-code-scroll" id="demoCodeScroll">
+              <div id="demoCode"></div>
+              <div class="demo-completion" id="completionPopup">
+                <div class="demo-comp-head"><span>输入 \ 后的补全提示</span><span>常用命令已前置</span></div>
+                <button class="demo-comp-item" type="button" data-insert="\frac{}{}" data-name="分式"><span>\frac{分子}{分母}</span><em>分式</em></button>
+                <button class="demo-comp-item" type="button" data-insert="\begin{equation}...\end{equation}" data-name="公式环境"><span>\begin{equation}</span><em>公式环境 · 自动补全 \end</em></button>
+                <button class="demo-comp-item" type="button" data-insert="\cite{}" data-name="文献引用"><span>\cite{key}</span><em>文献引用</em></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="demo-preview-pane" aria-label="PDF 预览与标注演示">
+            <div class="demo-preview-bar">
+              <div class="demo-tools" role="toolbar" aria-label="PDF 标注工具">
+                <button class="demo-tool active" type="button" data-tool="highlight" aria-label="高亮标注" aria-pressed="true" title="高亮">
+                  <svg class="ico" aria-hidden="true"><use href="#ico-highlight"/></svg>
+                </button>
+                <button class="demo-tool" type="button" data-tool="underline" aria-label="下划线标注" aria-pressed="false" title="下划线">
+                  <svg class="ico" aria-hidden="true"><use href="#ico-underline"/></svg>
+                </button>
+                <button class="demo-tool" type="button" data-tool="circle" aria-label="圈画标注" aria-pressed="false" title="圈画">
+                  <svg class="ico" aria-hidden="true"><use href="#ico-circle"/></svg>
+                </button>
+                <button class="demo-tool" type="button" data-tool="note" aria-label="便签标注" aria-pressed="false" title="便签">
+                  <svg class="ico" aria-hidden="true"><use href="#ico-note"/></svg>
+                </button>
+                <button class="demo-tool" id="undoAnnot" type="button" aria-label="撤销上一处标注" title="撤销标注" disabled>
+                  <svg class="ico" aria-hidden="true"><use href="#ico-undo"/></svg>
+                </button>
+              </div>
+              <div class="demo-zoom" aria-label="缩放预览">
+                <button id="zoomOut" type="button" aria-label="缩小 PDF">−</button>
+                <span id="zoomLabel" aria-live="polite">100%</span>
+                <button id="zoomIn" type="button" aria-label="放大 PDF">+</button>
+              </div>
+            </div>
+            <div class="demo-pdf-scroll">
+              <div class="demo-pdf-page" id="pdfPage" tabindex="0" aria-label="PDF 预览页面示例。选择标注工具后点击页面即可添加标注，也可按回车在页面上添加标注。">
+                <div class="pdf-kicker">地理信息科学 · 组会报告</div>
+                <h4 class="pdf-title">地表能量平衡的垂直廓线分析</h4>
+                <p class="pdf-authors">ChthollyTeX 示例文档 · 2026 年冬</p>
+                <div class="pdf-abstract"><b>摘要</b>本文基于多层湍流通量观测资料，讨论感热与潜热通量随高度的变化，并分析能量闭合度的垂直差异。</div>
+                <div class="pdf-body">
+                  <p>湍流交换系数 <i>K<sub>h</sub>(z)</i> 的垂直结构直接决定动量与热量在冠层—大气之间的再分配过程。已有研究指出，交换系数随高度呈幂律衰减，但其廓线参数对稳定度条件较为敏感。</p>
+                  <div class="pdf-eq">H = −ρc<sub>p</sub>K<sub>h</sub> ∂T̄/∂z　　<span>(1)</span></div>
+                  <p>本文使用四个观测层位的涡度相关系统，结合莫宁—奥布霍夫相似理论拟合交换系数，并比较不同稳定性条件下能量闭合度的差异。</p>
+                  <div class="pdf-fig">
+                    <div class="pdf-fig-bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:72%"></i><i style="--h:86%"></i><i style="--h:66%"></i><i style="--h:48%"></i><i style="--h:34%"></i></div>
+                    <figcaption>图 1　通量交换系数随高度的变化（示意）</figcaption>
+                  </div>
+                </div>
+                <div class="pdf-foot"><span>1</span><em>ChthollyTeX · 本地编译</em></div>
+                <div class="pdf-annot-layer" id="annotLayer" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="demo-statusbar">
+          <div class="demo-status-group">
+            <span id="demoFileStatus">main.tex</span>
+            <span id="demoStatus" role="status" aria-live="polite">就绪 · 点击页面左上角工具在 PDF 上标注</span>
+          </div>
+          <div class="demo-status-group">
+            <span class="hide-mobile">Ln 12, Col 1</span>
+            <span id="demoEngine">XeLaTeX</span>
+            <span class="hide-mobile">UTF-8</span>
+          </div>
+        </div>
+
+        <div class="demo-palette" id="demoPalette" hidden role="dialog" aria-modal="true" aria-label="命令面板演示">
+          <div class="palette-card">
+            <div class="palette-input-wrap">
+              <svg class="ico" aria-hidden="true"><use href="#ico-search"/></svg>
+              <input id="paletteInput" type="text" placeholder="输入命令，例如：编译、主题、规则化、保存…" autocomplete="off" aria-label="命令面板搜索">
+              <kbd>Esc</kbd>
+            </div>
+            <ul id="paletteList" role="listbox" aria-label="可用命令"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-caption reveal">
+        <span><i></i>左侧切换文件，代码与状态栏会同步更新</span>
+        <span><i></i>工具栏支持六套主题实时切换</span>
+        <span><i></i>命令面板可用键盘上下选择并回车执行</span>
+        <span><i></i>PDF 页面上点击即可添加标注，支持撤销与缩放</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Architecture ===== -->
+  <section class="section architecture" id="architecture">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">04 — 软件与框架</p>
+          <h2>分层清楚，所以轻而稳。</h2>
+        </div>
+        <p class="section-lead">界面、领域逻辑与服务能力各自成层。编译和网络任务离开主线程，本地数据只落在便携目录。</p>
+      </div>
+
+      <div class="arch-layout reveal">
+        <div class="layer-stack" id="layerStack" role="group" aria-label="选择框架分层">
+          <button class="layer-card" type="button" data-layer="entry" aria-pressed="false">
+            <span class="layer-num">01</span>
+            <span class="layer-info"><strong>入口层</strong><span>应用启动、主题与语言装配、启动画面、首次向导、异常钩子</span></span>
+            <span class="layer-code">app/main.py</span>
+          </button>
+          <button class="layer-card" type="button" data-layer="ui" aria-pressed="false">
+            <span class="layer-num">02</span>
+            <span class="layer-info"><strong>界面层</strong><span>主窗口、侧栏、编辑器、PDF 预览、对话框、主题与图标</span></span>
+            <span class="layer-code">window · editor · preview</span>
+          </button>
+          <button class="layer-card" type="button" data-layer="domain" aria-pressed="true">
+            <span class="layer-num">03</span>
+            <span class="layer-info"><strong>领域层</strong><span>工程配置、编译线程、PDF 操作与 40 套模板</span></span>
+            <span class="layer-code">project · compiler · pdf_ops</span>
+          </button>
+          <button class="layer-card" type="button" data-layer="infra" aria-pressed="false">
+            <span class="layer-num">04</span>
+            <span class="layer-info"><strong>服务层</strong><span>本地设置、偏好学习、更新检查、反馈草稿与路径解析</span></span>
+            <span class="layer-code">settings · updater · adaptive</span>
+          </button>
+        </div>
+        <div class="layer-detail" id="layerDetail" aria-live="polite">
+          <span class="layer-detail-kicker">03 / DOMAIN</span>
+          <h3>领域层</h3>
+          <p>领域层把 LaTeX 工程、编译流程、PDF 操作与 40 套模板封装成不依赖窗口控件的模块。编译在 BuildWorker 的独立线程中运行 latexmk，错误输出被解析为 12 类诊断信息并回传编辑器定位。</p>
+          <div class="detail-modules">
+            <span class="detail-module">project.py</span><span class="detail-module">compiler.py</span><span class="detail-module">pdf_ops.py</span><span class="detail-module">template_pack_std.py</span><span class="detail-module">template_pack_zh.py</span><span class="detail-module">templates_extra.py</span><span class="detail-module">help_content.py</span>
+          </div>
+          <p class="detail-note">PDF 标注可保存回当前 PDF 或另存 / 扁平化副本；重新编译前会检测未保存与已写入的标注，自动编译遇到标注暂停，避免手写批注被覆盖。</p>
+        </div>
+      </div>
+
+      <div class="flow-strip reveal" aria-label="编译数据流">
+        <div class="flow-node"><span>01</span><b>编辑 .tex</b><small>高亮 · 补全 · 规则化</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node"><span>02</span><b>工程配置</b><small>.chtholly.json</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node"><span>03</span><b>BuildWorker</b><small>QThread · 不阻塞界面</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node"><span>04</span><b>TinyTeX · latexmk</b><small>生成 PDF 与编译日志</small></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node"><span>05</span><b>预览与标注</b><small>同步视图 · pdf_ops</small></div>
+      </div>
+
+      <div class="arch-cards">
+        <div class="arch-card reveal" style="--delay:.03s">
+          <span>运行时</span>
+          <h4>桌面界面与 PDF 渲染都在本地</h4>
+          <p>PySide6 / Qt 6 构建原生窗口，PyMuPDF 负责 PDF 渲染、文字选择与标注写回；不需要浏览器内核或云端服务。</p>
+          <code>Python 3 · PySide6 · Qt 6 · PyMuPDF</code>
+        </div>
+        <div class="arch-card reveal" style="--delay:.07s">
+          <span>编译引擎</span>
+          <h4>精简 TinyTeX，离线直接出稿</h4>
+          <p>内置 XeLaTeX、pdfLaTeX、latexmk、BibTeX / Biber、Fandol 中文字体与常用宏包，模板与论文工程都能离线编译。</p>
+          <code>TinyTeX · TeX Live 2026 · latexmk</code>
+        </div>
+        <div class="arch-card reveal" style="--delay:.11s">
+          <span>打包与安装</span>
+          <h4>绿色目录与现代安装向导同源</h4>
+          <p>PyInstaller 生成 onedir 绿色目录；现代 C# WinForms 安装外壳内嵌 NSIS 核心，自动检测旧版本目录并允许自选路径。</p>
+          <code>PyInstaller · C# WinForms · NSIS</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Releases ===== -->
+  <section class="section releases" id="releases">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">05 — 下载与更新</p>
+          <h2>取一个版本，离线开工。</h2>
+        </div>
+        <p class="section-lead">源码与文档留在 GitHub，大体积离线引擎与可执行文件通过 Releases 分发；页面会实时读取仓库的最新发布。</p>
+      </div>
+
+      <div class="release-grid">
+        <div class="release-card reveal" id="releaseCard" data-state="loading">
+          <div class="release-top">
+            <div class="release-title-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <span class="release-label">最新 GitHub Release</span>
+                <h3 id="releaseTag">正在检查…</h3>
+              </div>
+            </div>
+            <button class="release-refresh" id="releaseRefresh" type="button" aria-label="重新检查最新 Release" title="重新检查">
+              <svg class="ico" aria-hidden="true"><use href="#ico-refresh"/></svg>
+            </button>
+          </div>
+          <p class="release-message" id="releaseMessage" role="status" aria-live="polite">正在连接 GitHub API 获取仓库的最新发布…</p>
+          <div class="release-skeleton" id="releaseSkeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="release-body" id="releaseBody" hidden>
+            <div class="release-meta"><span id="releaseName"></span><span id="releaseDate"></span></div>
+            <div class="release-notes" id="releaseNotes"></div>
+            <button class="text-toggle" id="releaseNotesToggle" type="button" hidden>展开全部</button>
+            <div class="release-assets" id="releaseAssets"></div>
+            <div class="release-actions">
+              <a class="btn btn-soft btn-sm" id="releasePageLink" href="https://github.com/Error-Chtholly/ChthollyTex/releases" target="_blank" rel="noopener noreferrer">在 GitHub 查看 Release</a>
+              <a class="link-quiet" href="https://github.com/Error-Chtholly/ChthollyTex/releases" target="_blank" rel="noopener noreferrer">全部版本 →</a>
+            </div>
+          </div>
+          <div class="release-fallback" id="releaseFallback" hidden>
+            <p id="fallbackText">暂时无法读取最新 Release。你仍可通过下方入口前往 GitHub Releases 查看并下载。</p>
+            <div class="release-fallback-actions">
+              <button class="btn btn-soft btn-sm" id="fallbackRetry" type="button">重新检查</button>
+              <a class="btn btn-soft btn-sm" href="https://github.com/Error-Chtholly/ChthollyTex/releases" target="_blank" rel="noopener noreferrer">打开 Releases 页面</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-side">
+          <a class="download-card primary reveal" id="downloadPortable" style="--delay:.05s" href="https://github.com/Error-Chtholly/ChthollyTex/releases/download/v1.4.3/ChthollyTeX-Portable-v1.4.3.zip" target="_blank" rel="noopener noreferrer">
+            <span class="dl-icon" aria-hidden="true"><svg class="ico"><use href="#ico-archive"/></svg><b>ZIP</b></span>
+            <span class="dl-copy">
+              <span class="dl-tag">推荐 · 免安装</span>
+              <h3>绿色便携版</h3>
+              <p>约 583 MB · 解压即用 · 内置 TinyTeX · 不含 userdata</p>
+              <div class="dl-meta" aria-hidden="true"><span>解压即用</span><span>离线编译</span><span>干净状态</span></div>
+              <span class="dl-file" id="portableFile">ChthollyTeX-Portable-v1.4.3.zip</span>
+            </span>
+            <span class="dl-arrow" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#ico-arrow-right"/></svg></span>
+          </a>
+          <a class="download-card reveal" id="downloadInstaller" style="--delay:.1s" href="https://github.com/Error-Chtholly/ChthollyTex/releases/download/v1.4.3/ChthollyTeX-Setup-v1.4.3.exe" target="_blank" rel="noopener noreferrer">
+            <span class="dl-icon" aria-hidden="true"><svg class="ico"><use href="#ico-window"/></svg><b>EXE</b></span>
+            <span class="dl-copy">
+              <span class="dl-tag">现代安装向导</span>
+              <h3>Windows 安装程序</h3>
+              <p>约 407 MB · 自动检测旧版本目录 · 支持自选路径 · 可保留偏好</p>
+              <div class="dl-meta" aria-hidden="true"><span>自动定位旧版</span><span>自选路径</span><span>保留 userdata</span></div>
+              <span class="dl-file" id="installerFile">ChthollyTeX-Setup-v1.4.3.exe</span>
+            </span>
+            <span class="dl-arrow" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#ico-arrow-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="start-steps reveal" aria-label="三步开始使用">
+        <div class="start-step">
+          <span class="start-step-icon" aria-hidden="true"><svg class="ico"><use href="#ico-download"/></svg></span>
+          <div><b>取回安装包</b><span>便携版解压即用；安装版会自动定位并替换旧目录</span></div>
+        </div>
+        <div class="start-step">
+          <span class="start-step-icon" aria-hidden="true"><svg class="ico"><use href="#ico-folder"/></svg></span>
+          <div><b>放入工程文件夹</b><span>直接打开既有论文目录，或从 40 套模板新建工程</span></div>
+        </div>
+        <div class="start-step">
+          <span class="start-step-icon" aria-hidden="true"><svg class="ico"><use href="#ico-play"/></svg></span>
+          <div><b>编译、批注、导出</b><span>离线编译后同步预览，高亮圈画与便签随文档保存</span></div>
+        </div>
+      </div>
+
+      <div class="release-footnote reveal">
+        <span>Windows 10 / 11（64 位）· 安装或更新不影响论文工程文件 · 卸载时单独询问是否保留 userdata</span>
+        <a href="https://github.com/Error-Chtholly/ChthollyTex/releases" target="_blank" rel="noopener noreferrer">在 GitHub Releases 查看全部版本 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-intro reveal">
+          <div class="section-head">
+            <div>
+              <p class="kicker">06 — 常见问题</p>
+              <h2>先把疑问说清，再安心动笔。</h2>
+            </div>
+          </div>
+          <p class="section-lead">体积、离线能力、更新与偏好配置，这里集中说明几件最常被问到的事。</p>
+          <a class="faq-contact-link" href="#contact">还有别的问题？联系开发者 <svg class="ico" aria-hidden="true"><use href="#ico-arrow-right"/></svg></a>
+        </div>
+        <div class="faq-list reveal" style="--delay:.06s">
+          <details class="faq-item" open>
+            <summary>
+              <span class="faq-q">ChthollyTeX 与安装完整 TeX Live 有什么区别？</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#ico-plus"/></svg></span>
+            </summary>
+            <div class="faq-a"><p>ChthollyTeX 内置的是按论文常用宏包精简过的 TinyTeX（基于 TeX Live 2026 内核），安装后程序目录约 1 GB；完整 TeX Live 通常在数 GB 级别。中文 Fandol 字体、BibTeX / Biber 与 40 套模板（含 9 套期刊 / 出版社完整模板）所需宏包都已随包提供，不用另装编辑器，也不需要配置 PATH 或环境变量。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">完全断网时还能编译和标注 PDF 吗？</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#ico-plus"/></svg></span>
+            </summary>
+            <div class="faq-a"><p>可以。编译使用本地 TinyTeX，PDF 渲染、文字选择与标注都在本机完成。只有检查更新和读取项目主页的 GitHub Release 需要网络；断网或连不上 GitHub 时，软件更新区会明确显示断连状态，不会静默无响应。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">更新或卸载会动到论文工程吗？偏好文件放在哪里？</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#ico-plus"/></svg></span>
+            </summary>
+            <div class="faq-a"><p>不会改动论文工程文件。安装或更新时会询问是否保留旧偏好，卸载时也单独询问是否保留 userdata。偏好学习默认关闭，记录只保存在本机 userdata/usage_profile.json，可随时关闭、清空，或导出 zip 备份。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">40 套模板覆盖哪些学科与出版标准？</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#ico-plus"/></svg></span>
+            </summary>
+            <div class="faq-a"><p>模板覆盖中英文论文、学位论文、研究计划、双栏会议，以及 APS、ACS、AMS、MNRAS 等期刊官方类，也包含数学建模、电子实验记录、化学与生物实验、医学研究、法学案例、经济金融分析、软件设计说明书与工程设计计算书。每套模板都经过内置 TinyTeX 实际编译验证。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">界面只有中文吗？是否有浅色主题？</span>
+              <span class="faq-toggle" aria-hidden="true"><svg class="ico"><use href="#ico-plus"/></svg></span>
+            </summary>
+            <div class="faq-a"><p>内置简体中文与 English 完整切换，菜单、对话框、帮助中心、更新状态与反馈入口都有对应文案。界面提供六套深浅主题：绯蓝夜幕、午夜墨蓝、黛青鎏金、绛紫星河、霁雪绯蓝与青瓷素笺，可在工具栏或偏好设置中切换。</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-copy reveal">
+          <div class="section-head">
+            <p class="kicker">07 — 联系开发者</p>
+            <h2>遇到问题，把现场寄过来。</h2>
+            <p class="section-lead">写清复现步骤、系统版本与期望结果，比一句“用不了”更容易被一次修好。</p>
+          </div>
+          <p class="intro">软件内已经内置反馈入口：可自主描述问题，也可在未捕获异常或编译失败时附带脱敏诊断草稿。网页这边同样可以直接生成邮件，或到 GitHub 提交 Issue。</p>
+          <div class="contact-channels">
+            <button class="contact-channel" id="copyEmailBtn" type="button" data-email="chthollytex@163.com">
+              <span class="cc-left">
+                <span class="cc-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#ico-mail"/></svg></span>
+                <span><b>官方邮箱</b><span>chthollytex@163.com</span></span>
+              </span>
+              <span class="cc-action"><svg class="ico" aria-hidden="true"><use href="#ico-copy"/></svg><span class="cc-label">复制邮箱</span></span>
+            </button>
+            <a class="contact-channel" href="https://github.com/Error-Chtholly/ChthollyTex/issues" target="_blank" rel="noopener noreferrer">
+              <span class="cc-left">
+                <span class="cc-icon" aria-hidden="true"><svg class="ico ico-fill" aria-hidden="true"><use href="#ico-github"/></svg></span>
+                <span><b>GitHub Issues</b><span>提交可复现的 bug 与功能建议</span></span>
+              </span>
+              <span class="cc-action"><span class="cc-label">打开 Issues</span><svg class="ico" aria-hidden="true"><use href="#ico-external"/></svg></span>
+            </a>
+            <a class="contact-channel" href="https://github.com/Error-Chtholly/ChthollyTex#readme" target="_blank" rel="noopener noreferrer">
+              <span class="cc-left">
+                <span class="cc-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span>
+                <span><b>项目文档</b><span>README · 框架结构 · 构建说明</span></span>
+              </span>
+              <span class="cc-action"><span class="cc-label">查看 README</span><svg class="ico" aria-hidden="true"><use href="#ico-external"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card reveal" style="--delay:.06s">
+          <h3>直接给开发者写信</h3>
+          <p>填写后会调用你电脑上的默认邮件应用，收件人为 chthollytex@163.com；网页不会上传或保存你填写的内容。</p>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contactType">反馈类型</label>
+                <select id="contactType" name="type">
+                  <option value="问题反馈">问题反馈</option>
+                  <option value="功能建议">功能建议</option>
+                  <option value="安装与更新">安装与更新</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contactName">怎么称呼你（选填）</label>
+                <input id="contactName" name="name" type="text" maxlength="40" placeholder="例如：南师大同学" autocomplete="name">
+              </div>
+            </div>
+            <div class="field">
+              <label for="contactMessage">想告诉开发者什么</label>
+              <textarea id="contactMessage" name="message" required minlength="5" maxlength="2000" placeholder="发生了什么、你期待的结果，以及复现步骤。若与版本有关，请写清是 v1.4.3 还是其他版本。"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-sm" type="submit">
+                <svg class="ico" aria-hidden="true"><use href="#ico-send"/></svg>
+                生成并打开邮件
+              </button>
+              <button class="btn btn-soft btn-sm" id="copyMailBtn" type="button">复制邮件内容</button>
+            </div>
+            <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">小提示：如果系统没有配置默认邮件客户端，可以点「复制邮件内容」，再手动粘贴到任意邮箱发送。</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="#top">
+        <img src="assets/logo.png" alt="" width="31" height="31">
+        <span><b>ChthollyTeX</b><span>v1.4.3 · <i>Volta</i> · Stable</span></span>
+      </a>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#features">功能</a>
+        <a href="#templates">模板</a>
+        <a href="#workspace">界面</a>
+        <a href="#architecture">框架</a>
+        <a href="#releases">下载</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">联系</a>
+        <a href="https://github.com/Error-Chtholly/ChthollyTex" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Error-Chtholly/ChthollyTex/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">更新日志</a>
+        <a href="https://github.com/Error-Chtholly/ChthollyTex/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可协议</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Error Chtholly. All rights reserved.</p>
+      <p>独立开源项目 · TeX Live、TinyTeX 等第三方组件归各自权利人所有</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Templates for demo code (kept outside the demo DOM; cloned by script) -->
+<template id="tpl-file-main">
+  <div class="demo-code-line"><span class="demo-ln">1</span><span class="demo-src"><span class="tk-cmd">\documentclass</span><span class="tk-brace">[11pt]</span><span class="tk-brace">{</span>article<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">2</span><span class="demo-src"><span class="tk-cmd">\usepackage</span><span class="tk-brace">{</span>ctex,amsmath,booktabs,geometry<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">3</span><span class="demo-src"><span class="tk-cmd">\title</span><span class="tk-brace">{</span>地表能量平衡的垂直廓线分析<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">4</span><span class="demo-src"><span class="tk-cmd">\author</span><span class="tk-brace">{</span>组会报告 · 2026 年冬<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">5</span><span class="demo-src"><span class="tk-key">\begin</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">6</span><span class="demo-src"><span class="tk-key">\maketitle</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">7</span><span class="demo-src"><span class="tk-key">\begin</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">8</span><span class="demo-src"><span class="tk-arg">本文利用多层湍流通量观测，分析感热与潜热通量</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">9</span><span class="demo-src"><span class="tk-arg">随高度的变化，并讨论能量闭合度的垂直差异。</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">10</span><span class="demo-src"><span class="tk-key">\end</span><span class="tk-brace">{</span>abstract<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">11</span><span class="demo-src"><span class="tk-key">\section</span><span class="tk-brace">{</span>引言<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">12</span><span class="demo-src">湍流交换系数 <span class="tk-math">$K_h(z)$</span> 的垂直结构直接决定...</span></div>
+  <div class="demo-code-line"><span class="demo-ln">13</span><span class="demo-src"><span class="tk-key">\begin</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">14</span><span class="demo-src">  H = <span class="tk-math">-\rho c_p K_h \frac{\partial \bar{T}}{\partial z}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">15</span><span class="demo-src"><span class="tk-key">\end</span><span class="tk-brace">{</span>equation<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">16</span><span class="demo-src"><span class="tk-key">\section</span><span class="tk-brace">{</span>数据与方法<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">17</span><span class="demo-src"><span class="tk-key">\subsection</span><span class="tk-brace">{</span>观测站点与质量控制<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">18</span><span class="demo-src"><span class="tk-key">\end</span><span class="tk-brace">{</span>document<span class="tk-brace">}</span></span></div>
+</template>
+<template id="tpl-file-method">
+  <div class="demo-code-line"><span class="demo-ln">1</span><span class="demo-src"><span class="tk-key">\section</span><span class="tk-brace">{</span>方法与数据<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">2</span><span class="demo-src"><span class="tk-key">\subsection</span><span class="tk-brace">{</span>观测站点<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">3</span><span class="demo-src"><span class="tk-arg">站点位于干旱半干旱过渡带，覆盖四个观测层位。</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">4</span><span class="demo-src"><span class="tk-key">\begin</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span><span class="tk-brace">[htbp]</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">5</span><span class="demo-src">  <span class="tk-key">\centering</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">6</span><span class="demo-src">  <span class="tk-key">\caption</span><span class="tk-brace">{</span>观测层高度与仪器配置<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">7</span><span class="demo-src">  <span class="tk-key">\begin</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}{</span>lcc<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">8</span><span class="demo-src">    <span class="tk-key">\toprule</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">9</span><span class="demo-src">    层位 &amp; 高度 (m) &amp; 仪器 <span class="tk-math">\\</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">10</span><span class="demo-src">    <span class="tk-key">\midrule</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">11</span><span class="demo-src">    1 &amp; 2.0 &amp; 超声风速仪 <span class="tk-math">\\</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">12</span><span class="demo-src">    2 &amp; 8.0 &amp; 涡度相关系统 <span class="tk-math">\\</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">13</span><span class="demo-src">    <span class="tk-key">\bottomrule</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">14</span><span class="demo-src">  <span class="tk-key">\end</span><span class="tk-brace">{</span>tabular<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">15</span><span class="demo-src">  <span class="tk-key">\end</span><span class="tk-brace">{</span>table<span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">16</span><span class="demo-src">能量闭合度按 <span class="tk-math">$E = (H + LE)/(R_n - G)$</span> 计算。</span></div>
+</template>
+<template id="tpl-file-refs">
+  <div class="demo-code-line"><span class="demo-ln">1</span><span class="demo-src"><span class="tk-key">@article</span><span class="tk-brace">{</span>chen2024flux,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">2</span><span class="demo-src">  author  = <span class="tk-str">{Chen, Ming and Zhao, Lin}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">3</span><span class="demo-src">  title   = <span class="tk-str">{Vertical Structure of Turbulent Exchange}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">4</span><span class="demo-src">  journal = <span class="tk-str">{Agricultural and Forest Meteorology}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">5</span><span class="demo-src">  year    = <span class="tk-math">{2024}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">6</span><span class="demo-src">  volume  = <span class="tk-math">{348}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">7</span><span class="demo-src">  pages   = <span class="tk-math">{109--124}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">8</span><span class="demo-src"><span class="tk-brace">}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">9</span><span class="demo-src"> </span></div>
+  <div class="demo-code-line"><span class="demo-ln">10</span><span class="demo-src"><span class="tk-key">@book</span><span class="tk-brace">{</span>oneill2022inversion,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">11</span><span class="demo-src">  author    = <span class="tk-str">{O'Neill, Sarah}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">12</span><span class="demo-src">  title     = <span class="tk-str">{Inversion Methods for Eddy Covariance}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">13</span><span class="demo-src">  year      = <span class="tk-math">{2022}</span>,</span></div>
+  <div class="demo-code-line"><span class="demo-ln">14</span><span class="demo-src">  publisher = <span class="tk-str">{Springer}</span></span></div>
+  <div class="demo-code-line"><span class="demo-ln">15</span><span class="demo-src"><span class="tk-brace">}</span></span></div>
+</template>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到页面顶部">
+  <svg class="ico" aria-hidden="true"><use href="#ico-arrow-up"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js" defer></script>
+</body>
+</html>
