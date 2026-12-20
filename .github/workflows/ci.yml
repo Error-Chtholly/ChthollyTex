@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Byte-compile Python sources
+        run: python -m compileall -q app qa installer/make_wizard_assets.py
+      - name: Verify tracked YAML and JSON files
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          try:
+              import yaml
+          except Exception:
+              print("PyYAML not installed; skipped YAML parse")
+          else:
+              for p in pathlib.Path(".github").rglob("*.yml"):
+                  yaml.safe_load(p.read_text(encoding="utf-8"))
+              print("YAML OK")
+          for p in pathlib.Path(".").rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          print("JSON OK")
+          PY

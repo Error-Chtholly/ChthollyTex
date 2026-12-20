@@ -1,0 +1,67 @@
+name: 问题反馈 / Bug report
+description: 报告一个可复现的软件缺陷
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索是否已有相似 Issue；涉及论文正文或隐私数据时请先脱敏。
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本
+      placeholder: "例如 v1.4.3 · Volta · Stable"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows 版本
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows 其他版本
+        - 不确定
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: 安装方式
+      placeholder: "安装包 / 便携版 zip / 源码运行"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么，期望的结果是什么
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 观察到……
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 可粘贴「构建与诊断」日志、%TEMP%\chtholly_selftest.json 或上传截图
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已确认内容中不包含未脱敏的个人信息、账号或论文稿件
+          required: true

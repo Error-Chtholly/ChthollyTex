@@ -1,0 +1,35 @@
+name: 功能建议 / Feature request
+description: 为 ChthollyTeX 提出改进建议
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你正在进行什么工作，遇到了什么不方便
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的改进
+      description: 希望软件如何工作，或增加什么能力
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: 约束确认
+      options:
+        - label: 该建议不要求引入在线服务，适合离线桌面使用场景
+          required: false
+        - label: 该建议不依赖修改正式版本号或软件名称
+          required: false
